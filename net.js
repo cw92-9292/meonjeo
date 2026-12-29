@@ -1,0 +1,40 @@
+'use strict';
+/* 0.99.29 게임 서버(Supabase)와 구글 로그인. Claude 밖에서 돌 때만 씀: 내 웹 주소, 앱.
+   netcfg.js 의 NETCFG 가 비어 있으면 꺼져 있고, vendor/supabase.js 도 받지 않음.
+   기록은 saves 표에 사람마다 네 줄(main, slot1~3). 표와 권한은 server/schema.sql
+   ui.js 가 Claude 저장소를 쓰는 모양(collection.doc.set/delete, onSnapshot)을 그대로 흉내 내어
+   새것을 따르는 규칙, 저장 칸, 지우기가 두 곳에서 똑같이 움직임 */
+const NET = (() => {
+  const cfg = typeof NETCFG !== 'undefined' && NETCFG || {};
+  let cli = null, boot = null, ses = null, msg = '';
+  const on = () => !!(cfg.url && cfg.key) && !window.claude?.use;
+  const lib = () => new Promise((ok, no) => { if (window.supabase?.createClient) return ok(); const s = document.createElement('script'); s.src = 'vendor/supabase.js'; s.onload = () => ok(); s.onerror = () => no(new Error('lib')); document.head.append(s); });
+  // 구글에서 돌아올 때 주소에 붙은 code 는 라이브러리가 세션으로 바꿈. 거절하고 돌아오면 까닭만 남기고 주소를 치움
+  const tidy = () => { try { const u = new URL(location.href), e = u.searchParams.get('error_description') || u.searchParams.get('error'); if (e) msg = e; let ch = 0; for (const k of ['error', 'error_code', 'error_description', 'code']) if (u.searchParams.has(k)) { u.searchParams.delete(k); ch = 1; } if (ch) history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } catch {} };
+  const start = () => boot ??= (async () => {
+    await lib();
+    cli = window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+    const { data } = await cli.auth.getSession(); ses = data?.session || null; tidy();
+    cli.auth.onAuthStateChange((ev, s) => { ses = s || null; });
+    return ses;
+  })().catch(e => { boot = null; throw e; });
+  // ui.js 의 fail() 이 읽는 code: not_granted 면 그만두고, 그 밖에는 잠시 뒤 다시 함
+  const err = (e, status) => { const x = new Error(e?.message || 'net'); x.code = status === 401 || status === 403 || e?.code === '42501' ? 'not_granted' : 'net'; return x; };
+  const collection = () => {
+    let cb = null, eb = null, stop = 0, seen = null, timer = 0, busy = 0;
+    const read = async () => { const { data, error, status } = await cli.from('saves').select('slot,at,dev,z'); if (error) throw err(error, status); return data || []; };
+    const tell = async () => { if (stop || !cb || busy) return; busy = 1; try { const rows = await read(), key = rows.map(r => `${r.slot}:${r.at}:${r.dev}`).sort().join(); if (key !== seen) { seen = key; cb({ metadata: { fromCache: false, hasPendingWrites: false }, docs: rows.map(r => ({ id: r.slot, data: () => ({ at: Number(r.at), dev: r.dev, z: r.z }) })) }); } } catch (e) { if (!stop) eb?.(e); } busy = 0; };
+    const wake = () => { if (document.visibilityState === 'visible') tell(); };
+    return {
+      doc: slot => ({
+        set: async o => { const { error, status } = await cli.from('saves').upsert({ user_id: ses.user.id, slot, at: o.at, dev: o.dev, z: o.z, updated_at: new Date().toISOString() }, { onConflict: 'user_id,slot' }); if (error) throw err(error, status); },
+        delete: async () => { const { error, status } = await cli.from('saves').delete().eq('user_id', ses.user.id).eq('slot', slot); if (error) throw err(error, status); }
+      }),
+      // 처음 한 번 읽고, 화면으로 돌아올 때와 1분마다 다른 기기의 새 기록이 있는지 봄
+      onSnapshot: (f, g) => { cb = f; eb = g; tell(); document.addEventListener('visibilitychange', wake); addEventListener('focus', wake); timer = setInterval(wake, 60000); return () => { stop = 1; clearInterval(timer); document.removeEventListener('visibilitychange', wake); removeEventListener('focus', wake); }; }
+    };
+  };
+  const signIn = async () => { await start(); const { error } = await cli.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; };
+  const signOut = async () => { await start(); try { await cli.auth.signOut({ scope: 'local' }); } finally { ses = null; } };
+  return { on, start, collection, signIn, signOut, get who() { return ses?.user?.email || ''; }, get id() { return ses?.user?.id || ''; }, take: () => { const m = msg; msg = ''; return m; } };
+})();
