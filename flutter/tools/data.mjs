@@ -10,7 +10,8 @@ const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..', '.
 // index.html 에 적힌 순서대로. 그림(art, cars, place, mods), 소리, 화면(ui), 서버(net)는 자료가 아니라 따로 옮김
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 const order = [...html.matchAll(/<script src="([a-z0-9]+\.js)/g)].map(m => m[1]);
-const skip = new Set(['audio.js', 'art.js', 'cars.js', 'mods.js', 'place.js', 'save.js', 'gift.js', 'netcfg.js', 'net.js', 'ui.js', 'game.js']);
+// game.js 는 규칙이지만, 대사를 읽어 만든 표(EV, POP, TEL, CHATS…)가 그 안에 있어 함께 돌려 표만 꺼냄
+const skip = new Set(['audio.js', 'art.js', 'cars.js', 'mods.js', 'place.js', 'save.js', 'gift.js', 'netcfg.js', 'net.js', 'ui.js', 'credits.js']);
 const files = order.filter(f => !skip.has(f));
 
 const ctx = vm.createContext({ console, Math, JSON, Object, Array, String, Number, Infinity, NaN, isFinite, parseInt, parseFloat, Set, Map, Date, RegExp, Symbol, Error, structuredClone, module: undefined, window: {}, document: undefined });
@@ -41,7 +42,7 @@ for (const f of files) {
     got = ctx.__o;
   } catch (e) { failed.push(`${f}: ${String(e.message).slice(0, 120)}`); continue; }
   const data = {}; const before = fnPaths.length;
-  for (const [k, v] of Object.entries(got)) { const p = plain(v, `${f}:${k}`); if (p !== undefined) data[k] = p; }
+  for (const [k, v] of Object.entries(got)) { if (f === 'game.js' && (k === 'D_' || k === 'L_')) continue; /* 앞 파일들의 자료를 다시 묶은 것 */ const p = plain(v, `${f}:${k}`); if (p !== undefined) data[k] = p; }
   const json = JSON.stringify(data);
   writeFileSync(join(out, f.replace(/\.js$/, '.json')), json);
   index.push({ file: f, consts: Object.keys(data), bytes: json.length, functions: fnPaths.length - before });

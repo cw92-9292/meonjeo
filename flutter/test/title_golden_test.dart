@@ -3,49 +3,41 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game/main.dart';
 
-Future<void> loadJua() async {
-  final bytes = File('assets/fonts/Jua-Regular.ttf').readAsBytesSync();
-  final loader = FontLoader('Jua')..addFont(Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)));
-  await loader.load();
-}
-
-Future<void> showApp(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(720, 1480);
-  tester.view.devicePixelRatio = 2.0;
-  addTearDown(tester.view.reset);
-  await tester.pumpWidget(const GameApp());
-  await tester.runAsync(() async {
-    await precacheImage(const AssetImage('assets/logo.png'), tester.element(find.byType(TitlePage)));
-  });
-  await tester.pumpAndSettle();
-}
+import 'helpers.dart';
 
 void main() {
+  final data = loadData();
   setUpAll(loadJua);
 
   testWidgets('첫 화면', (tester) async {
-    await showApp(tester);
+    await showApp(tester, data);
     expect(find.text('먼저 가보겠습니다'), findsOneWidget);
+    expect(find.byKey(const Key('talk')), findsOneWidget);
     await expectLater(find.byType(GameApp), matchesGoldenFile('goldens/title.png'));
   });
 
   testWidgets('웹판의 기록 코드를 넣으면 요약이 나온다', (tester) async {
-    await showApp(tester);
+    await showApp(tester, data);
     await tester.enterText(find.byKey(const Key('code')), File('test/fixtures/save_d300.txt').readAsStringSync());
+    await tester.ensureVisible(find.byKey(const Key('read')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('read')));
     await tester.pumpAndSettle();
     expect(find.text('2년 차 4월 첫째 주 월요일 · 대리 Lv 33 · 3,383만 원'), findsOneWidget);
     expect(find.text('김대리 님의 기록'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('summary')));
+    await tester.pumpAndSettle();
     await expectLater(find.byType(GameApp), matchesGoldenFile('goldens/title_loaded.png'));
   });
 
   testWidgets('틀린 코드는 까닭을 알려 준다', (tester) async {
-    await showApp(tester);
+    await showApp(tester, data);
     await tester.enterText(find.byKey(const Key('code')), 'KT2.abc.KT1.AAAA');
+    await tester.ensureVisible(find.byKey(const Key('read')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('read')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('error')), findsOneWidget);

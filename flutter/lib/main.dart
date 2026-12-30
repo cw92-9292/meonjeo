@@ -2,6 +2,8 @@
 // 게임 규칙과 화면은 웹판(저장소 맨 위의 js 파일)에서 단계별로 옮겨 옵니다.
 import 'package:flutter/material.dart';
 
+import 'chat_page.dart';
+import 'game_data.dart';
 import 'record.dart';
 import 'save_codec.dart';
 
@@ -14,12 +16,15 @@ const teal = Color(0xFF3F8479);
 const red = Color(0xFFD8452E);
 
 /// 플러터판의 판 번호. 웹판(0.99.x)과 따로 셉니다.
-const flutterStage = '플러터판 1단계';
+const flutterStage = '플러터판 2단계';
 
 void main() => runApp(const GameApp());
 
 class GameApp extends StatelessWidget {
-  const GameApp({super.key});
+  const GameApp({super.key, this.data});
+
+  /// 시험에서는 읽어 둔 자료를 넘깁니다. 없으면 앱이 직접 읽습니다.
+  final GameData? data;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +37,7 @@ class GameApp extends StatelessWidget {
         scaffoldBackgroundColor: deep,
         colorScheme: ColorScheme.fromSeed(seedColor: sun),
       ),
-      home: const TitlePage(),
+      home: TitlePage(data: data),
     );
   }
 }
@@ -84,7 +89,8 @@ class InkButton extends StatelessWidget {
 }
 
 class TitlePage extends StatefulWidget {
-  const TitlePage({super.key});
+  const TitlePage({super.key, this.data});
+  final GameData? data;
 
   @override
   State<TitlePage> createState() => _TitlePageState();
@@ -93,6 +99,41 @@ class TitlePage extends StatefulWidget {
 class _TitlePageState extends State<TitlePage> {
   final _code = TextEditingController();
   String? _name, _summary, _error;
+  GameData? _data;
+  String? _dataError;
+  var _turn = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _data = widget.data;
+    if (_data == null) {
+      GameData.load().then((d) {
+        if (mounted) setState(() => _data = d);
+      }).catchError((Object e) {
+        if (mounted) setState(() => _dataError = '대사를 읽지 못했습니다.');
+      });
+    }
+  }
+
+  /// 대화 맛보기: 처음에는 「간단한 건데」, 그다음부터는 차례로 다른 대사.
+  void _openTalk() {
+    final d = _data;
+    if (d == null) return;
+    final ids = d.talks.keys.toList();
+    final id = _turn == 0 && d.talks.containsKey('one') ? 'one' : ids[(_turn * 37) % ids.length];
+    _turn++;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (c) => ChatPage(
+        data: d,
+        talk: d.talks[id]!,
+        onNext: () {
+          Navigator.of(c).pop();
+          _openTalk();
+        },
+      ),
+    ));
+  }
 
   @override
   void dispose() {
@@ -148,8 +189,27 @@ class _TitlePageState extends State<TitlePage> {
                   children: [
                     const Text(flutterStage, style: TextStyle(fontSize: 18, color: ink)),
                     const SizedBox(height: 6),
+                    Text(
+                      _data == null
+                          ? (_dataError ?? '대사를 읽는 중입니다.')
+                          : '웹판의 대사 ${grouped(_data!.talks.length)}건을 그대로 읽었습니다. 대화방에서 답을 골라 볼 수 있습니다. 하루의 시계와 일은 다음 단계에서 잇습니다.',
+                      key: const Key('stage'),
+                      style: const TextStyle(fontSize: 14, color: ink, height: 1.5),
+                    ),
+                    const SizedBox(height: 10),
+                    InkButton(key: const Key('talk'), label: '대화 맛보기', primary: true, onPressed: _data == null ? null : _openTalk),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              PaperCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('기록 읽기', style: TextStyle(fontSize: 18, color: ink)),
+                    const SizedBox(height: 6),
                     const Text(
-                      '웹판에서 하던 기록을 그대로 읽는지 확인하는 화면입니다. 게임은 다음 단계부터 옮겨 옵니다.',
+                      '웹판에서 하던 기록을 그대로 읽는지 확인합니다.',
                       style: TextStyle(fontSize: 14, color: ink, height: 1.5),
                     ),
                     const SizedBox(height: 12),
@@ -168,7 +228,7 @@ class _TitlePageState extends State<TitlePage> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    InkButton(key: const Key('read'), label: '기록 코드 확인', primary: true, onPressed: _read),
+                    InkButton(key: const Key('read'), label: '기록 코드 확인', onPressed: _read),
                     if (_summary != null) ...[
                       const SizedBox(height: 12),
                       Text(_name == null || _name!.isEmpty ? '읽은 기록' : '$_name 님의 기록', style: const TextStyle(fontSize: 16, color: teal)),
