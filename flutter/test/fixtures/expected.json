@@ -2,23 +2,23 @@
  "saves": [
   {
    "file": "save_d6.txt",
-   "chars": 2339,
+   "chars": 2367,
    "d": 6,
-   "name": "유정",
-   "sum": "1년 차 1월 둘째 주 화요일 · 사원 Lv 2 · 4,777,000원",
-   "khash": "g5muey8cn1",
-   "jsonChars": 5203,
+   "name": "김대리",
+   "sum": "1년 차 1월 둘째 주 화요일 · 사원 Lv 2 · 2,314,000원",
+   "khash": "kev75s4ibn",
+   "jsonChars": 5219,
    "keys": 36,
    "logLen": 6
   },
   {
    "file": "save_d300.txt",
-   "chars": 32359,
+   "chars": 32484,
    "d": 300,
-   "name": "유정",
-   "sum": "2년 차 4월 첫째 주 월요일 · 대리 Lv 33 · 3,594만 원",
-   "khash": "yrtomrr8hb",
-   "jsonChars": 105940,
+   "name": "김대리",
+   "sum": "2년 차 4월 첫째 주 월요일 · 대리 Lv 33 · 3,383만 원",
+   "khash": "1u1m5ki0oih",
+   "jsonChars": 106135,
    "keys": 36,
    "logLen": 300
   },

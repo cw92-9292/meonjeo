@@ -39,8 +39,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('code')), File('test/fixtures/save_d300.txt').readAsStringSync());
     await tester.tap(find.byKey(const Key('read')));
     await tester.pumpAndSettle();
-    expect(find.text('2년 차 4월 첫째 주 월요일 · 대리 Lv 33 · 3,594만 원'), findsOneWidget);
-    expect(find.text('유정 님의 기록'), findsOneWidget);
+    expect(find.text('2년 차 4월 첫째 주 월요일 · 대리 Lv 33 · 3,383만 원'), findsOneWidget);
+    expect(find.text('김대리 님의 기록'), findsOneWidget);
     await expectLater(find.byType(GameApp), matchesGoldenFile('goldens/title_loaded.png'));
   });
 
