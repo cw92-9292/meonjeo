@@ -591,3 +591,9 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .rc{height:56px;border:3px solid #4a3d6e;background:#3a2f58;color:var(--line);font-size:15px;touch-action:manipulation}
 .rc.up{background:var(--paper);border-color:var(--gold)}
 .rc.ok{background:var(--gold);border-color:var(--paper)}
+/* 0.99.48 엘리베이터 닫힘 연타 */
+.elv small{display:block;margin:8px 0 3px;font-size:13px}
+.elb{height:16px;border:3px solid var(--line);background:#fff}
+.elb i{display:block;height:100%;width:0;background:var(--teal)}
+.elb.elw i{background:var(--sun)}
+#elb{touch-action:manipulation;min-height:64px;font-size:22px}
