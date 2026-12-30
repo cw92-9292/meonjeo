@@ -77,7 +77,7 @@ const STEPS = [
   { id: 're', n: '메시지에 답하기', d: '메신저에 빨간 숫자가 뜨면 방을 열고 답을 고릅니다. 답마다 업무량이 다릅니다.', t: q => (q.S?.hist || []).some(h => h[1] >= 0) || q.C.log.length > 0, g: 1 },
   { id: 'lu', n: '점심 고르기', d: '12시가 되면 메뉴를 고를 수 있습니다. 기력이 회복됩니다.', t: q => Object.keys(q.v.mn || {}).length > 0, g: 1 },
   { id: 'go', n: '첫 퇴근', d: '남은 일이 0이 되고 18시가 지나면 나갈 수 있습니다.', t: q => q.C.log.length > 0, g: 3, e: 5 },
-  { id: 'buy', n: '내 자리에 물건 하나 놓기', d: '「내 것」 탭에서 구매할 수 있습니다. 통장 잔액으로 바로 구매할 수 있고, 효과는 다음 출근부터 적용됩니다.', t: q => Object.keys(q.v.own || {}).length + (q.v.order || []).length + Object.keys(q.v.props || {}).length > 0, g: 2, go: 'desk' },
+  { id: 'buy', n: '내 자리에 물건 하나 놓기', d: '「아이템」 탭에서 구매할 수 있습니다. 통장 잔액으로 바로 구매할 수 있고, 효과는 다음 출근부터 적용됩니다.', t: q => Object.keys(q.v.own || {}).length + (q.v.order || []).length + Object.keys(q.v.props || {}).length > 0, g: 2, go: 'desk' },
   { id: 'sn', n: '퇴근 작전, 안 들키고 나가기', d: '중얼거리는 동안 걷고 말이 끝나면 멈춥니다. 팀장님이 자리를 비운 날도 있습니다.', t: q => q.x.ok > 0, g: 3 },
   { id: 'rp', n: '평판 62로 하루 마치기', d: '평판이 높으면 아침 업무가 줄고 승진이 빨라집니다. 메시지를 놓치면 평판이 떨어집니다.', t: q => q.C.log.some(e => !e.off && e.rep >= 62), g: 2 },
   { id: 'bk', n: '도감 열어 보기', d: '만난 사람, 먹은 점심, 경험한 퇴근길이 기록됩니다.', t: q => !!q.v.bko, g: 1, go: 'book' },

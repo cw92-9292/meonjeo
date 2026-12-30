@@ -27,7 +27,7 @@ const STICK = {
   crown: ['오늘의 주인공', '........y..yy..yyy.yy.yyyyyyyyyyyryyyybyyyyyyyyyllllllll........'] };
 /* 하루에 셋씩 뽑는 작은 임무. t 는 다니는 동안 바로, e 는 퇴근할 때 셈 */
 const MISSION = [
-  { id: 'reply', n: '메시지 여섯 개에 답하기', t: S => S.hist.filter(x => x[1] >= 0).length >= 6 }, { id: 'chain', n: '네 번 이어서 답하기', t: S => (S.cb || 0) >= 4 }, { id: 'rest', n: '딴짓 15분 채우기', t: S => S.slack >= 15 }, { id: 'full', n: '기력 80 만들기', t: S => S.mood >= 80 && S.now > T(10) }, { id: 'fame', n: '평판 65 만들기', t: S => S.rep >= 65 && S.now > T(10) }, { id: 'lucky', n: '반짝이는 것 하나 줍기', t: S => (S.lk || 0) >= 1 },
+  { id: 'reply', n: '메시지 여섯 개에 답하기', t: S => S.hist.filter(x => x[1] >= 0).length >= 6 }, { id: 'chain', n: '4콤보 달성', t: S => (S.cb || 0) >= 4 }, { id: 'rest', n: '딴짓 15분 채우기', t: S => S.slack >= 15 }, { id: 'full', n: '기력 80 만들기', t: S => S.mood >= 80 && S.now > T(10) }, { id: 'fame', n: '평판 65 만들기', t: S => S.rep >= 65 && S.now > T(10) }, { id: 'lucky', n: '반짝이는 것 하나 줍기', t: S => (S.lk || 0) >= 1 },
   { id: 'nep', n: '「넵」 세 번 이하로 퇴근', e: (e, S) => e.nep <= 3 }, { id: 'none', n: '놓친 메시지 없이 퇴근', e: (e, S) => !e.ign }, { id: 'six', n: '18시 10분 전에 퇴근', e: (e, S) => e.t <= T(18,10) }, { id: 'safe', n: '한 번도 들키지 않고 퇴근', e: (e, S) => !e.caught && S.sn !== 0 }, { id: 'warm', n: '기력 50 넘게 남기고 퇴근', e: (e, S) => e.mood >= 50 } ];
 /* 퇴근길 승부. 상대 말 = [말, 잘 통하는 답, 안 통하는 답] */
 const MOVE = [['깍듯한 인사', '예의'], ['크게 맞장구', '공감'], ['내일 아침 약속', '미루기'], ['슬쩍 시계 보기', '눈치']];
