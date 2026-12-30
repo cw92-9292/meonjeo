@@ -481,7 +481,7 @@ const choices = (S, e) => e.c.map((c, i) => i).filter(i => (!e.c[i].need || S.fl
 // 아직 못 고르는 답 가운데 가장 먼저 열릴 것
 const locked = (S, e) => e.c.filter(c => c.k > S.rk && !c.need).sort((a, b) => a.k - b.k)[0];
 // 답장. hold 는 화면이 시간을 돌려 보내야 할 분
-function reply(S, r, i, cd) { const R = room(S, r), id = R.pend.id, b = etaOf(S), rep = S.rep; let c = adj(S, EV[id].c[i], id); if (cd) { c = { ...c, e: (c.e || 0) + CIDE, say: ciderLine(S, r), back: ciderBack(S, r) }; S.in = 0; S.cdu = 1; S.cdn = (S.cdn || 0) + 1; } else if (patient(c) && !S.cdu) S.in = Math.min(INMAX, (S.in || 0) + 1); apply(S, c); if (REL[r]) (S.rlg ??= {})[r] = (S.rlg[r] || 0) + (c.r > 0 || c.e > 2 ? 1 : c.r < 0 ? -1 : 0); later(S, c.q); S.lastMsg = Math.max(S.lastMsg ?? 0, S.now - 3); const quiet = /^\(/.test(c.say); say(S, r, 'me', c.say, { q: quiet ? 1 : 0, un: 1 }); S.hist.push([id, i, (c.w || 0) + (c.h || 0)]); if (EV[id].tale) S.tale = EV[id].w; if (c.t) S.got = c.t; R.pend = null; R.un = 0; return { c, back: c.back && split(r, c.back), echo: cd ? null : echoOf(S, id, i), cd: cd ? 1 : 0, hold: c.h || 0, dr: S.rep - rep, d: Math.round(etaOf(S) + (c.h || 0) * (etaOf(S) > T(18) ? 1 : 0) - b), quiet }; }
+function reply(S, r, i, cd) { const R = room(S, r), id = R.pend.id, b = etaOf(S), rep = S.rep; let c = adj(S, EV[id].c[i], id); if (cd) { c = { ...c, e: (c.e || 0) + CIDE, say: ciderLine(S, r), back: ciderBack(S, r) }; const ck = cidK(S, r)[0]; if (CIDR[ck] && r !== 'mate') { S.met.mate = 1; say(S, 'mate', 'mate', cidPick(S, CIDR[ck])).un++; } S.in = 0; S.cdu = 1; S.cdn = (S.cdn || 0) + 1; } else if (patient(c) && !S.cdu) S.in = Math.min(INMAX, (S.in || 0) + 1); apply(S, c); if (REL[r]) (S.rlg ??= {})[r] = (S.rlg[r] || 0) + (c.r > 0 || c.e > 2 ? 1 : c.r < 0 ? -1 : 0); later(S, c.q); S.lastMsg = Math.max(S.lastMsg ?? 0, S.now - 3); const quiet = /^\(/.test(c.say); say(S, r, 'me', c.say, { q: quiet ? 1 : 0, un: 1 }); S.hist.push([id, i, (c.w || 0) + (c.h || 0)]); if (EV[id].tale) S.tale = EV[id].w; if (c.t) S.got = c.t; R.pend = null; R.un = 0; return { c, back: c.back && split(r, c.back), echo: cd ? null : echoOf(S, id, i), cd: cd ? 1 : 0, hold: c.h || 0, dr: S.rep - rep, d: Math.round(etaOf(S) + (c.h || 0) * (etaOf(S) > T(18) ? 1 : 0) - b), quiet }; }
 // 단골 답장: 네 번 이상 답해 본 부탁이면 지난번 답 번호
 function usual(S, r) { const p = S.rooms[r]?.pend; if (!p || EV[p.id].tale || fam(S, p.id) < 2) return null; const i = S.la?.[p.id], c = EV[p.id].c[i]; return c && !c.g && !c.t && choices(S, EV[p.id]).includes(i) ? i : null; }
 function next(S, r) { const R = room(S, r), out = []; if (!R.pend) nextWait(S, R, out); return out; }
@@ -589,17 +589,21 @@ const INMAX = 3, CIDE = 6;
 // 말하는 사람에 따라 말씨를 고름. 가족, 친구, 전사 공지, 엔딩 뒤의 사람에게는 쓰지 않음
 const CIDT = { boss: 'up', teamboss: 'up', head: 'up', ceo: 'up', mate: 'peer', sis: 'peer', teamsis: 'peer', jr: 'down', cli: 'out', hr: 'dept', it: 'dept', admin: 'dept' };
 const CIDS = {
-  up: ['그건 내일 아침에 하겠습니다. 정말 급한 일이었다면 어제 주셨을 테니까요.', '지금 받으면 여섯 시 뒤에 하라는 말씀인데, 그건 어렵습니다. 내일 하겠습니다.', '그 일은 지난번에도 제가 했습니다. 이번에는 순서대로 돌아가면 좋겠습니다.', '못 합니다. 지금 맡은 일을 제대로 끝내는 쪽이 회사에도 이득입니다.', '오늘은 여섯 시에 가겠습니다. 그 일은 내일의 제가 더 잘합니다.'],
-  peer: ['미안, 그건 네 일이야. 나는 내 일 끝내고 여섯 시에 갈게.', '지난번에도 내가 했잖아. 이번에는 네 차례야.', '도와주고 싶은데, 오늘은 내 저녁이 더 급해.', '그 부탁 벌써 세 번째야. 이번에는 직접 해 봐. 할 수 있어.'],
-  down: ['그건 직접 해 보는 게 맞아요. 막히면 내일 아침에 같이 봅시다.', '이건 내가 대신하면 안 되는 일이에요. 끝까지 해 보고 가져와요.', '찾으면 나오는 건 먼저 찾아보고 물어봐 줘요. 믿고 있을게요.'],
-  out: ['그 일정은 어렵습니다. 계약서에 적힌 날짜에 맞춰 드리겠습니다.', '추가 요청은 추가 견적으로 진행하겠습니다. 오늘은 여기까지입니다.', '업무 시간에 다시 연락드리겠습니다. 저녁은 제 시간입니다.'],
-  dept: ['그건 지난번에 이미 처리해 드렸습니다. 기록부터 확인해 주세요.', '규정에 없는 요청이라 어렵습니다. 공문으로 주시면 검토하겠습니다.', '그건 제 담당이 아닙니다. 담당 부서로 넘기겠습니다.'] };
+  up: ['그건 내일 아침에 하겠습니다. 정말 급한 일이었다면 어제 주셨을 테니까요.', '지금 받으면 여섯 시 뒤에 하라는 말씀인데, 그건 어렵습니다. 내일 하겠습니다.', '그 일은 지난번에도 제가 했습니다. 이번에는 순서대로 돌아가면 좋겠습니다.', '못 합니다. 지금 맡은 일을 제대로 끝내는 쪽이 회사에도 이득입니다.', '오늘은 여섯 시에 가겠습니다. 그 일은 내일의 제가 더 잘합니다.', '그 일까지 받으면 지금 하던 일의 마감을 못 지킵니다. 둘 중 무엇을 미룰지 정해 주세요.', '퇴근 십 분 전에 온 일은 내일 일입니다. 내일 첫 번째로 하겠습니다.', '제 일은 다 끝냈습니다. 먼저 가보겠습니다.'],
+  peer: ['미안, 그건 네 일이야. 나는 내 일 끝내고 여섯 시에 갈게.', '지난번에도 내가 했잖아. 이번에는 네 차례야.', '도와주고 싶은데, 오늘은 내 저녁이 더 급해.', '그 부탁 벌써 세 번째야. 이번에는 직접 해 봐. 할 수 있어.', '그건 네 이름으로 올라간 일이잖아. 끝까지 네가 해야 네 거야.', '나 오늘 약속 있어. 약속이 없어도 여섯 시에 갈 거고.'],
+  down: ['그건 직접 해 보는 게 맞아요. 막히면 내일 아침에 같이 봅시다.', '이건 내가 대신하면 안 되는 일이에요. 끝까지 해 보고 가져와요.', '찾으면 나오는 건 먼저 찾아보고 물어봐 줘요. 믿고 있을게요.', '틀려도 괜찮으니까 먼저 해 봐요. 고치는 건 같이 할게요.'],
+  out: ['그 일정은 어렵습니다. 계약서에 적힌 날짜에 맞춰 드리겠습니다.', '추가 요청은 추가 견적으로 진행하겠습니다. 오늘은 여기까지입니다.', '업무 시간에 다시 연락드리겠습니다. 저녁은 제 시간입니다.', '주말에 주신 요청은 월요일에 확인합니다. 급한 건은 계약서의 긴급 조항대로 진행해 주세요.'],
+  dept: ['그건 지난번에 이미 처리해 드렸습니다. 기록부터 확인해 주세요.', '규정에 없는 요청이라 어렵습니다. 공문으로 주시면 검토하겠습니다.', '그건 제 담당이 아닙니다. 담당 부서로 넘기겠습니다.', '같은 서류를 세 번째 내고 있습니다. 이번에는 접수 번호를 주세요.'] };
 const CIDB = {
-  up: ['…알겠습니다. 내일 이야기합시다.', '어, 그래요. 그럼 내일.', '…네. (한참 입력하다가 지운 흔적이 보입니다)'],
+  up: ['…알겠습니다. 내일 이야기합시다.', '어, 그래요. 그럼 내일.', '…네. (한참 입력하다가 지운 흔적이 보입니다)', '…그래요. 순서는 내가 다시 볼게요.', '아, 벌써 시간이 그렇게 됐나. 내일 봅시다.'],
   peer: ['어… 그래, 미안.', '아, 맞다. 그건 그렇네.', '…알았어. 내가 할게.'],
   down: ['넵… 해 보겠습니다.', '아, 네! 다시 해 보겠습니다.'],
   out: ['아… 네, 그렇게 하시죠.', '…확인했습니다. 그럼 그 날짜로 하겠습니다.'],
   dept: ['아, 확인해 보겠습니다.', '…네, 접수했습니다.'] };
+// 0.99.47 윗사람이나 거래처에 사이다 답을 하면 옆자리 동기가 본 티를 냄. 답할 필요 없는 한 줄
+const CIDR = {
+  up: ['방금 그거 봤어. 속이 다 시원하다', '와 진짜 말했네. 나 지금 박수 치고 있어, 책상 밑에서', '팀장님 표정 봤어? 나는 봤어', '오늘 저녁은 내가 살게. 그 말 값이야', '나도 다음에 써먹어도 돼? 토씨 하나 안 바꾸고', '방금 우리 층 공기가 바뀐 거 알아?'],
+  out: ['전화기 너머로 정적이 흐르는 게 여기까지 들려', '거래처한테 그렇게 말하는 사람 처음 봤어. 멋있다', '계약서 얘기 나올 때 소름 돋았어'] };
 const patient = c => (c.w || 0) > 0;
 const cidK = (S, r) => { const p = S.rooms[r]?.pend, e = p && EV[p.id]; if (!e || e.tale || r === 'all') return []; const t = toneFor(e); return [CIDT[t[0]], t[1]]; };
 // 사이다로 바뀔 답의 번호. 없으면 null

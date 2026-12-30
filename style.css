@@ -579,3 +579,15 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .payb small{font-size:12px;color:#6b5f86}
 .payi{display:grid;place-items:center;width:30px;height:30px}
 .payi .pi{width:22px;height:auto;image-rendering:pixelated}
+/* 0.99.47 휴대폰 놀이: 알림 끄기, 짝 맞추기 */
+.phone .tabs button{font-size:14px;padding:0 2px}
+#pq,#rq{font-size:14px;line-height:1.45;min-height:2.9em}
+.pgr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pc{height:60px;border:3px solid #4a3d6e;background:#17102a;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;padding:2px;touch-action:manipulation}
+.pc b{font-size:14px;font-weight:400}.pc span{font-size:12px;opacity:.9}
+.pc.on{background:var(--sun);border-color:var(--paper)}
+.pc.pay{background:var(--teal);border-color:var(--gold)}
+.rgr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.rc{height:56px;border:3px solid #4a3d6e;background:#3a2f58;color:var(--line);font-size:15px;touch-action:manipulation}
+.rc.up{background:var(--paper);border-color:var(--gold)}
+.rc.ok{background:var(--gold);border-color:var(--paper)}
