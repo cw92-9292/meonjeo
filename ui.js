@@ -12,7 +12,7 @@ const VOLD = { '0.9': '0.81', '0.91': '0.82', '0.92': '0.83', '0.93': '0.84', '0
 const fixBuy = () => { sv.C.buy ??= [...Object.keys(sv.own), ...sv.order, ...Object.keys(sv.tool)]; }; fixBuy(); const carried = k => !sv.C.buy.includes(k) && !sv.C.buy.includes(k.replace(/\d$/, '')), tool = k => !!sv.tool[k] && !(sv.noadv && carried(k)), owned = () => Object.keys(sv.on).filter(k => sv.on[k] && sv.own[k]).map(k => k + sv.on[k]).filter(k => !(sv.noadv && carried(k))), won = n => Number(n).toLocaleString('ko'), pon = () => (sv.pon || []).map(k => k && !(sv.noadv && carried(k)) ? k : null);
 const local = () => { cl.lsok = SAVE.write(cl.body, cl.at) ? 1 : 0; if (cl.lsok) cl.lat = Date.now(); else setTimeout(saveFail, 1500); setTimeout(backup, 0); };
 const save = () => { sv.S = S; if (cl.quiet || cl.hold || U.test) return; /* 엔딩을 시험으로 보는 동안에는 아무것도 저장하지 않음 */ const b = JSON.stringify(sv); if (b === cl.body) return; cl.body = b; cl.at = Math.max(Date.now(), cl.at + 1); local(); sched(); };
-const PAT = 6800, VER = '0.99.49';
+const PAT = 6800, VER = '0.99.50';
 let S = sv.S, scr = 'home', cur = null, sound = sv.snd ? 1 : 0, ac = null, last = 0, sec = 0, saveAt = 0, uiAt = 0;
 const U = { fast: 0, pop: 0, sheet: null, pat: null, np: 0, shopT: 0, tab: 'stock', drawn: 0, busy: 0, idle: 0 };
 const blip = (f, d = .06, g = .05, ty = 'square') => { if (!sound) return; ac ??= AUDIO.ctx(); if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), a = ac.createGain(); o.type = ty; o.frequency.value = f; a.gain.setValueAtTime(g, ac.currentTime); a.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(a).connect(AUDIO.out()); o.start(); o.stop(ac.currentTime + d); };
@@ -355,7 +355,7 @@ function lastAsk() { const C = sv.C, x = lastOf(C, S), day = S; if (!x) return f
 let shareText = ''; /* 0.99.49 근무 중에 끼어드는 놀이 둘. 열려 있는 동안에는 하루의 시계가 멈춤(U.pop).
    결재 도장: 오전 10시 30분~11시 40분, 움직이는 표시가 도장 칸에 들어왔을 때 찍기 다섯 번. 맞춘 장마다 일 −3분, 다섯 장 모두면 평판 +1
    졸음 참기: 오후 2시 10분~3시 30분, 누르고 있으면 눈이 떠지고 떼면 감김. 8초 가운데 65% 넘게 초록 칸 안이면 기력 +3, 아니면 평판 −2
-   각각 날짜로 정해 열에 세 번쯤. 입사 사흘째부터, 자리에 앉아 있을 때만. 재택, 외근, 엔딩 뒤에는 나오지 않음 */
+   각각 날짜로 정해 열에 한 번쯤(0.99.50), 하루에 하나까지. 입사 사흘째부터, 자리에 앉아 있을 때만. 재택, 외근, 엔딩 뒤에는 나오지 않음 */
 let mgT = 0;
 function miniBox(title, text) { U.pop = 1; U.fast = 0; const o = el('div'), w = el('div', 'card mgw'), body = el('div', 'mgb'); o.id = 'mgo'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', title); w.append(el('h2', '', title), el('p', '', text), body); o.append(w); document.body.append(o); blip(660, .08); buzz(20);
   return { body, close(msg, bad) { clearInterval(mgT); o.remove(); U.pop = 0; if (msg) cap(msg, bad); stats(1); acts(); save(); } }; }
@@ -372,13 +372,15 @@ function miniNap() { (S.mgd ??= {}).nap = 1; const B = miniBox('졸음 참기', 
   const set = k => e => { e.preventDefault(); on = k; }; go.onpointerdown = set(1); go.onpointerup = go.onpointerleave = go.onpointercancel = set(0); go.oncontextmenu = e => e.preventDefault(); go.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); on = 1; } }; go.onkeyup = () => { on = 0; }; sk.onclick = () => fin(1);
   clearInterval(mgT); mgT = setInterval(() => { if (done || document.hidden) return; t -= .05; ph += .05; v = Math.max(0, Math.min(100, v + (on ? 3 : -2.4))); const c = 50 + Math.sin(ph * 1.3) * 18, lo = c - 15; zone.style.left = lo + '%'; zone.style.width = '30%'; mk.style.left = v + '%'; const ok = v >= lo && v <= lo + 30; tot++; if (ok) inb++; mk.className = 'mgm ' + (ok ? 'ok' : 'no'); q.textContent = `남은 시간 ${Math.max(0, Math.ceil(t))}초 · 버틴 비율 ${Math.round(inb / tot * 100)}%`; if (t <= 0) fin(0); }, 50); }
 function miniTry() { if ($('mgo') || cur || U.busy || U.sheet || U.co || S.act !== 'desk' || S.hold > 0 || sv.C.af || S.home || S.out || sv.C.log.length < 2) return; const m = S.mgd || {};
-  if (!m.stamp && S.now >= T(10, 30) && S.now <= T(11, 40) && rng(S.d * 613 + 7)() < .28) return miniStamp();
-  if (!m.nap && S.now >= T(14, 10) && S.now <= T(15, 30) && rng(S.d * 389 + 19)() < .28) return miniNap(); }
+  /* 0.99.50 빈도를 낮춤: 각각 열에 한 번, 하루에 하나까지(도장이 나온 날에는 졸음 참기가 나오지 않음) */
+  if (m.stamp || m.nap) return;
+  if (S.now >= T(10, 30) && S.now <= T(11, 40) && rng(S.d * 613 + 7)() < .1) return miniStamp();
+  if (S.now >= T(14, 10) && S.now <= T(15, 30) && rng(S.d * 613 + 7)() >= .1 && rng(S.d * 389 + 19)() < .1) return miniNap(); }
 /* 0.99.48 퇴근 작전을 들키지 않고 마친 날 열에 세 번쯤: 엘리베이터. 4.5초 안에 닫힘 단추를 연타해 문을 닫으면 그대로 퇴근,
    못 닫으면 본부장님과 함께 내려가 5분 늦음. 계단으로 가면 3분 늦음. 팀장님 자리가 빈 날에 걸어 나왔을 때도 나옴.
    엔딩 뒤, 재택, 조퇴한 날, 「그냥 인사하고 나가기」나 「바로 나가기」를 고른 날에는 나오지 않음 */
 let elT = 0;
-function elevAsk() { const s = sn; if (!s || s.elv || !(S.sn === 1 || s.gone) || S.home || S.out || late >= 30 || sv.C.af || sv.C.log.length < 3 || rng(S.d * 977 + 41)() >= .3) return false;
+function elevAsk() { const s = sn; if (!s || s.elv || !(S.sn === 1 || s.gone) || S.home || S.out || late >= 30 || sv.C.af || sv.C.log.length < 3 || S.mgd?.stamp || S.mgd?.nap || rng(S.d * 977 + 41)() >= .12) return false; /* 0.99.50 열에 한 번쯤, 근무 중 놀이가 나온 날에는 건너뜀 */
   s.elv = 1; const pad = $('hold').parentNode, box = el('div', 'card elv'), bar = el('div', 'elb'), fill = el('i'), who = el('div', 'elb elw'), wf = el('i'), b = el('button', 'btn go', '닫힘 ▶◀'), st = el('button', 'btn c', '계단으로 간다 (+3분)'); box.id = 'elv'; b.id = 'elb'; st.id = 'els'; bar.append(fill); who.append(wf);
   box.append(el('h2', '', '엘리베이터'), el('p', '', '문이 닫히는 중인데 복도 끝에서 본부장님이 뛰어옵니다. 닫힘 단추를 계속 누르세요.'), el('small', '', '문'), bar, el('small', '', '본부장님'), who);
   $('hold').hidden = $('skip').hidden = true; $('meet').hidden = true; $('warn').className = 'warn'; $('warn').textContent = '본부장님이 뛰어온다'; $('snh').textContent = ''; pad.append(box, b, st); blip(520, .08);
