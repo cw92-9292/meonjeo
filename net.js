@@ -1,4 +1,6 @@
 'use strict';
+/* 0.99.39 앱(Capacitor)에서는 구글 화면을 바깥 브라우저로 열고 앱 주소(NATIVE.back)로 돌아온 code 를 세션으로 바꿈.
+   계정 삭제(erase)는 server/schema.sql 의 delete_me 를 부름: 계정이 지워지면 그 사람의 saves 줄도 함께 지워짐 */
 /* 0.99.29 게임 서버(Supabase)와 구글 로그인. Claude 밖에서 돌 때만 씀: 내 웹 주소, 앱.
    netcfg.js 의 NETCFG 가 비어 있으면 꺼져 있고, vendor/supabase.js 도 받지 않음.
    기록은 saves 표에 사람마다 네 줄(main, slot1~3). 표와 권한은 server/schema.sql
@@ -7,13 +9,14 @@
 const NET = (() => {
   const cfg = typeof NETCFG !== 'undefined' && NETCFG || {};
   let cli = null, boot = null, ses = null, msg = '';
+  const nat = () => typeof NATIVE !== 'undefined' && NATIVE && NATIVE.on ? NATIVE : null;
   const on = () => !!(cfg.url && cfg.key) && !window.claude?.use;
   const lib = () => new Promise((ok, no) => { if (window.supabase?.createClient) return ok(); const s = document.createElement('script'); s.src = 'vendor/supabase.js'; s.onload = () => ok(); s.onerror = () => no(new Error('lib')); document.head.append(s); });
   // 구글에서 돌아올 때 주소에 붙은 code 는 라이브러리가 세션으로 바꿈. 거절하고 돌아오면 까닭만 남기고 주소를 치움
   const tidy = () => { try { const u = new URL(location.href), e = u.searchParams.get('error_description') || u.searchParams.get('error'); if (e) msg = e; let ch = 0; for (const k of ['error', 'error_code', 'error_description', 'code']) if (u.searchParams.has(k)) { u.searchParams.delete(k); ch = 1; } if (ch) history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } catch {} };
   const start = () => boot ??= (async () => {
     await lib();
-    cli = window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+    cli = window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: 'pkce', detectSessionInUrl: !nat(), persistSession: true, autoRefreshToken: true } });
     const { data } = await cli.auth.getSession(); ses = data?.session || null; tidy();
     cli.auth.onAuthStateChange((ev, s) => { ses = s || null; });
     return ses;
@@ -34,7 +37,10 @@ const NET = (() => {
       onSnapshot: (f, g) => { cb = f; eb = g; tell(); document.addEventListener('visibilitychange', wake); addEventListener('focus', wake); timer = setInterval(wake, 60000); return () => { stop = 1; clearInterval(timer); document.removeEventListener('visibilitychange', wake); removeEventListener('focus', wake); }; }
     };
   };
-  const signIn = async () => { await start(); const { error } = await cli.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; };
+  const signIn = async () => { await start(); const a = nat(); const { data, error } = await cli.auth.signInWithOAuth({ provider: 'google', options: a ? { redirectTo: a.back, skipBrowserRedirect: true } : { redirectTo: location.origin + location.pathname } }); if (error) throw error; if (a) { if (!data?.url) throw new Error('url'); await a.open(data.url); } };
+  // 앱: 구글에서 앱 주소로 돌아오면 native.js 가 부름. 세션이 생기면 true
+  const back = async url => { try { await start(); const code = new URL(url).searchParams.get('code'); if (!code) return false; const { error } = await cli.auth.exchangeCodeForSession(code); return !error; } catch { return false; } };
+  const erase = async () => { await start(); const { error, status } = await cli.rpc('delete_me'); if (error) throw err(error, status); try { await cli.auth.signOut({ scope: 'local' }); } catch {} ses = null; };
   const signOut = async () => { await start(); try { await cli.auth.signOut({ scope: 'local' }); } finally { ses = null; } };
-  return { on, start, collection, signIn, signOut, get who() { return ses?.user?.email || ''; }, get id() { return ses?.user?.id || ''; }, take: () => { const m = msg; msg = ''; return m; } };
+  return { on, start, collection, signIn, signOut, back, erase, get who() { return ses?.user?.email || ''; }, get id() { return ses?.user?.id || ''; }, take: () => { const m = msg; msg = ''; return m; } };
 })();

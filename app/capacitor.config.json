@@ -1,0 +1,6 @@
+{
+  "appId": "com.meonjeogabo.game",
+  "appName": "먼저 가보겠습니다",
+  "webDir": "www",
+  "android": { "backgroundColor": "#2b2140" }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">먼저 가보겠습니다</string>
+    <string name="title_activity_main">먼저 가보겠습니다</string>
+    <string name="package_name">com.meonjeogabo.game</string>
+    <string name="custom_url_scheme">com.meonjeogabo.game</string>
+</resources>

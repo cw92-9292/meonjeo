@@ -26,3 +26,18 @@ create policy "saves: delete own" on public.saves for delete to authenticated us
 
 revoke all on public.saves from anon;
 grant select, insert, update, delete on public.saves to authenticated;
+
+-- 0.99.39 계정 삭제: 로그인한 사람이 자기 계정을 지웁니다. 계정이 지워지면 위 표의 자기 줄도 함께 지워집니다.
+-- 게임의 「기록」 탭 「계정 삭제」 단추가 이 함수를 부릅니다.
+create or replace function public.delete_me()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.users where id = (select auth.uid());
+$$;
+
+revoke all on function public.delete_me() from public;
+revoke all on function public.delete_me() from anon;
+grant execute on function public.delete_me() to authenticated;
