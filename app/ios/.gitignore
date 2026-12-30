@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# 빌드 때 cap sync 가 다시 만듦. 저장소에 두면 깨진 링크라 웹판 배포(GitHub Pages)가 실패함
+App/CapApp-SPM/symlinks/
