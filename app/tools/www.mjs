@@ -3,13 +3,20 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from 'esbuild';
+import { build, transform } from 'esbuild';
 
 const app = join(dirname(fileURLToPath(import.meta.url)), '..'), root = join(app, '..'), www = join(app, 'www');
 rmSync(www, { recursive: true, force: true }); mkdirSync(www);
 const keep = f => /\.(js|css|html|json|png)$/.test(f) && f !== 'package.json';
 for (const f of readdirSync(root)) if (keep(f)) cpSync(join(root, f), join(www, f));
 cpSync(join(root, 'vendor'), join(www, 'vendor'), { recursive: true });
+
+// 앱에 담는 게임 코드는 줄여서 넣음: 주석과 빈칸을 지우고 함수 안의 이름을 짧게 바꿔, 꺼내 읽기 어렵게 함.
+// 파일끼리 주고받는 맨 위의 이름은 그대로 둠(문법도 바꾸지 않음). 웹판과 Claude 시험판에는 손대지 않음.
+let before = 0, after = 0;
+for (const f of readdirSync(www)) { if (!f.endsWith('.js')) continue; const src = readFileSync(join(www, f), 'utf8'); const out = (await transform(src, { minify: true, target: 'esnext', legalComments: 'none', charset: 'utf8' })).code; writeFileSync(join(www, f), out); before += src.length; after += out.length; }
+{ const src = readFileSync(join(www, 'style.css'), 'utf8'), out = (await transform(src, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' })).code; writeFileSync(join(www, 'style.css'), out); }
+console.log(`코드 줄임: ${(before / 1024).toFixed(0)} KB → ${(after / 1024).toFixed(0)} KB`);
 
 await build({ entryPoints: [join(app, 'src/native.js')], bundle: true, format: 'iife', target: 'es2020', minify: true, outfile: join(www, 'native.js') });
 

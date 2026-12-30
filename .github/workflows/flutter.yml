@@ -1,4 +1,4 @@
-# 플러터판: 검사, 시험, 시험용 APK. 결과(검사 글, 화면 그림)는 ci-flutter 가지에 올립니다.
+# 플러터판: 검사, 시험, 난독화한 APK. 결과(검사 글, 화면 그림)는 ci-flutter 가지에 올립니다.
 name: 플러터판
 
 on:
@@ -74,15 +74,16 @@ jobs:
         if: always()
         run: |
           set +e
-          flutter build apk --debug 2>&1 | tail -n 60 | tee "$RUNNER_TEMP/rep/apk.txt"
+          # 출시 방식으로 빌드하고 이름을 읽기 어렵게 바꿈(--obfuscate). 되돌리는 표(symbols)는 공개 저장소에 올리지 않음
+          flutter build apk --release --obfuscate --split-debug-info="$RUNNER_TEMP/symbols" 2>&1 | tail -n 60 | tee "$RUNNER_TEMP/rep/apk.txt"
           echo "apk=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
           ls -la build/app/outputs/flutter-apk/ 2>/dev/null | tee -a "$RUNNER_TEMP/rep/apk.txt" || true
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: meonjeo-flutter-debug-apk
-          path: flutter/build/app/outputs/flutter-apk/app-debug.apk
+          name: meonjeo-flutter-apk
+          path: flutter/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: warn
 
       - name: 결과를 ci-flutter 가지에 올리기
