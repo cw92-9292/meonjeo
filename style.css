@@ -449,3 +449,93 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 
 /* 0.99.38 개인정보처리방침 줄 */
 .pol a{color:inherit;text-underline-offset:3px}
+
+/* ===== 0.99.42 보상이 크게 느껴지게 ===== */
+/* 반짝 튀는 조각, 화면 번쩍 */
+.spk{position:absolute;width:0;height:0;pointer-events:none;z-index:13}
+.spk i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;animation:spk .62s var(--out) both}
+@keyframes spk{0%{transform:translate(0,0) scale(1.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.fls{position:absolute;inset:0;pointer-events:none;z-index:30;animation:fls .5s ease-out both}
+@keyframes fls{0%{opacity:.55}100%{opacity:0}}
+/* 수치 옆 숫자: 더 크게 튀어 오름 */
+.flt{font-size:15px;box-shadow:0 0 0 2px var(--line)}
+@keyframes flt{0%{opacity:0;transform:translateY(8px) scale(.6)}18%{opacity:1;transform:translateY(-4px) scale(1.5)}34%{transform:translateY(-6px) scale(1)}72%{opacity:1;transform:translateY(-13px)}100%{opacity:0;transform:translateY(-22px)}}
+/* 답장 결과 글씨 */
+.jdg{position:absolute;left:50%;top:34%;z-index:14;pointer-events:none;white-space:nowrap;font:700 22px/1.2 var(--h);padding:5px 14px;color:var(--line);background:#7ff0c0;box-shadow:0 0 0 3px var(--line),4px 4px 0 3px rgba(43,33,64,.35);transform:translate(-50%,-50%) rotate(-3deg);animation:jdg .9s var(--out) both}
+.jdg.j2{font-size:27px;background:var(--gold)}
+.jdg.j3{font-size:32px;background:#7fe3ff;animation-duration:1.3s}
+@keyframes jdg{0%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(2.2)}16%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(.92)}26%{transform:translate(-50%,-50%) rotate(-3deg) scale(1.06)}36%,78%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) rotate(-3deg) scale(1)}}
+.ms.jolt{animation:shake .32s}
+/* 이어 답하기 숫자 */
+.cbx{position:absolute;right:10px;top:8px;z-index:14;pointer-events:none;display:flex;align-items:baseline;gap:6px;padding:2px 10px 3px;background:var(--line);color:var(--paper);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--line);animation:cbx 1.5s var(--out) both}
+.cbx b{font:700 20px/1.2 var(--h);color:#7ff0c0}
+.cbx span{font-size:12px}
+.cbx.c1 b{font-size:23px;color:#ffdf7e}.cbx.c2 b{font-size:26px;color:var(--gold)}.cbx.c3 b{font-size:29px;color:#ffa585}.cbx.c4 b{font-size:32px;color:#ff7a5c}
+.cbx.brk{background:#6b5f86;animation:cbrk 1.3s ease-in both}.cbx.brk b{color:var(--paper);font-size:18px}
+@keyframes cbx{0%{opacity:0;transform:scale(1.9)}14%{opacity:1;transform:scale(.94)}24%{transform:scale(1.05)}32%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes cbrk{0%{opacity:1;transform:none}12%{transform:rotate(-5deg)}24%{transform:rotate(4deg)}40%,70%{opacity:1;transform:rotate(7deg) translateY(4px)}100%{opacity:0;transform:rotate(14deg) translateY(46px)}}
+/* 여섯 시 앞의 시계 */
+#now.rush{color:#ff7a5c;animation:rush .5s infinite steps(2)}
+@keyframes rush{50%{transform:scale(1.16)}}
+/* 반짝이는 것: 어느 배경에서도 보이도록 밝은 판과 짙은 테두리, 퍼지는 고리 */
+.lucky{width:52px;height:52px;padding:0;background:none;border:0;display:grid;place-items:center;--lk:#ffdf7e;animation:luck .9s infinite steps(4)}
+.lucky i{position:absolute;inset:6px;background:#fff6e3;box-shadow:0 0 0 3px var(--line),0 0 0 6px var(--lk),0 0 0 8px var(--line)}
+.lucky::before,.lucky::after{content:"";position:absolute;inset:0;box-shadow:0 0 0 3px var(--lk);opacity:0;animation:lping 1.4s infinite ease-out;pointer-events:none}
+.lucky::after{animation-delay:.7s}
+.lucky canvas{position:relative;width:28px;height:28px;filter:none}
+.lucky.g1{--lk:#5fd0ff}.lucky.g2{--lk:#ff7a5c}
+.lucky.g2 i{animation:lgold .5s infinite steps(2)}
+@keyframes lping{0%{transform:scale(.7);opacity:.95}100%{transform:scale(1.55);opacity:0}}
+@keyframes lgold{50%{background:#ffdf7e}}
+/* 등급 여섯 */
+.rk6{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;white-space:nowrap;color:#2b2140;background:#cfd6de;box-shadow:0 0 0 2px #2b2140}
+.rk6.k1{background:#9fe3a8}.rk6.k2{background:#8fc3ff}.rk6.k3{background:#d6bcff}.rk6.k4{background:#ffd06b}.rk6.k5{background:#ff9fb4;animation:rkm 1.2s infinite steps(3)}
+@keyframes rkm{33%{background:#ffd06b}66%{background:#7ff0c0}}
+.md.rk6{font-size:12px;padding:0;line-height:1.2}
+.ac .md.rk6{width:34px;height:34px;display:grid;place-items:center}
+.stk .rk6{font-size:11px;padding:0 4px}
+.stk .k3,.got.k3{box-shadow:0 0 0 2px var(--line),0 0 0 5px #d6bcff}.stk .k4,.got.k4{box-shadow:0 0 0 2px var(--line),0 0 0 5px #ffd06b}.stk .k5,.got.k5{box-shadow:0 0 0 2px var(--line),0 0 0 5px #ff9fb4}
+.stk .rk6,.got .rk6{box-shadow:0 0 0 2px #2b2140}
+.rkl{display:flex;flex-wrap:wrap;gap:10px 12px;margin:12px 3px 4px}
+#gift.k3{box-shadow:0 0 0 3px var(--line),0 0 0 6px #d6bcff,0 0 0 9px var(--line)}
+#gift.k4{box-shadow:0 0 0 3px var(--line),0 0 0 6px #ffd06b,0 0 0 9px var(--line)}
+#gift.k5{box-shadow:0 0 0 3px var(--line),0 0 0 6px #ff9fb4,0 0 0 9px var(--line)}
+/* 수집 랭크 */
+.crk{display:grid;gap:6px;text-align:center;justify-items:center}
+.crk b{font:700 28px/1.2 var(--h);color:#b5341f}
+.crk i{display:block;width:100%;height:10px;background:#e4cfa6;box-shadow:0 0 0 2px var(--line)}
+.crk u{display:block;height:100%;background:var(--teal);transform-origin:0 0}
+.crk small{font-size:13px}
+.p.one.cur{box-shadow:inset 4px 0 0 var(--gold);padding-left:10px}
+/* 이어진 칼퇴의 고비 */
+.runs{flex-wrap:wrap}
+.runs small{flex:1 0 100%;font-size:13px;line-height:1.5}
+.runs small.nm{color:#b5341f}
+.runs.rt3 b,.runs.rt4 b,.runs.rt5 b{font-size:27px}
+.runs.brk b{color:#6b5f86;font-size:20px}
+/* 기록표의 도장 */
+.punch{position:relative}
+.kst{position:absolute;right:6px;top:64px;z-index:2;pointer-events:none;font:700 13px/1.2 var(--h);color:#c7321c;padding:4px 8px;border:3px solid #c7321c;transform:rotate(-9deg);opacity:.9;animation:kst .34s .62s cubic-bezier(.2,1.4,.4,1) both}
+.kst.still{animation:none}
+@keyframes kst{0%{opacity:0;transform:rotate(-9deg) scale(3)}100%{opacity:.9;transform:rotate(-9deg) scale(1)}}
+#end.thud{animation:quake .4s}
+/* 급여 봉투 */
+.penv{position:relative;width:min(300px,86%);aspect-ratio:3/2;margin:18px auto 14px;background:#f1dcae;color:var(--line);box-shadow:0 0 0 3px var(--line),6px 6px 0 3px rgba(43,33,64,.3);display:grid;place-content:center;justify-items:center;gap:6px;animation:drop .5s var(--spring) both}
+.penv i{position:absolute;left:0;right:0;top:0;height:40%;background:#e3c88f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .45s var(--out)}
+.penv b{position:relative;font:700 22px/1.2 var(--h);margin-top:36%}
+.penv span{position:relative;font-size:13px}
+.penv.open i{transform:rotateX(170deg)}
+.penv.open{animation:penv .56s ease-in both}
+@keyframes penv{60%{transform:translateY(-6px) scale(1.04)}100%{transform:scale(.9);opacity:0}}
+/* 사이다 답 */
+.in3{float:right;display:inline-flex;align-items:center;gap:4px;margin-left:10px}
+.in3 em{font-style:normal;font-size:12px;opacity:.85}
+.in3 i{width:9px;height:9px;background:transparent;box-shadow:inset 0 0 0 2px currentColor;opacity:.6}
+.in3 i.on{background:#5fd0ff;box-shadow:inset 0 0 0 2px var(--line);opacity:1}
+.in3.full em{color:#0c6c93;opacity:1}
+.in3.full i{animation:bump .6s infinite}
+#pick .btn.rp.cdr{background:#7fe3ff;box-shadow:inset 0 -4px 0 #3aa7cf,0 0 0 3px var(--line),0 0 0 6px #bdf3ff;gap:8px;position:relative;overflow:hidden}
+#pick .btn.rp.cdr em{font-style:normal;flex:none;font-size:12px;padding:0 6px;background:var(--line);color:#bdf3ff}
+#pick .btn.rp.cdr::after{content:"";position:absolute;top:0;bottom:0;width:50px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);animation:shine 1.6s infinite}
+.nofx .lucky::before,.nofx .lucky::after,.nofx .btn.rp.cdr::after{display:none}
+@media (prefers-reduced-motion:reduce){.lucky::before,.lucky::after,.btn.rp.cdr::after{display:none}.kst{animation:none}}
