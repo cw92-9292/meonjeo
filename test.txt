@@ -1,0 +1,15 @@
+00:00 +0: loading /home/runner/work/meonjeo/meonjeo/flutter/test/title_golden_test.dart
+00:00 +0: /home/runner/work/meonjeo/meonjeo/flutter/test/title_golden_test.dart: (setUpAll)
+00:00 +0: /home/runner/work/meonjeo/meonjeo/flutter/test/title_golden_test.dart: 첫 화면
+00:00 +1: /home/runner/work/meonjeo/meonjeo/flutter/test/title_golden_test.dart: 첫 화면
+00:00 +2: /home/runner/work/meonjeo/meonjeo/flutter/test/title_golden_test.dart: 첫 화면
+00:00 +3: /home/runner/work/meonjeo/meonjeo/flutter/test/chat_test.dart: 대화방에서 답을 고르면 돌아오는 말이 온다
+00:01 +4: /home/runner/work/meonjeo/meonjeo/flutter/test/chat_test.dart: 대화방에서 답을 고르면 돌아오는 말이 온다
+00:01 +5: /home/runner/work/meonjeo/meonjeo/flutter/test/chat_test.dart: 대화방에서 답을 고르면 돌아오는 말이 온다
+00:01 +6: /home/runner/work/meonjeo/meonjeo/flutter/test/chat_test.dart: 대화방에서 답을 고르면 돌아오는 말이 온다
+00:01 +7: /home/runner/work/meonjeo/meonjeo/flutter/test/chat_test.dart: 대화방에서 답을 고르면 돌아오는 말이 온다
+00:01 +8: /home/runner/work/meonjeo/meonjeo/flutter/test/save_codec_test.dart: 묶었다 풀어도 같은 기록이다
+00:01 +9: /home/runner/work/meonjeo/meonjeo/flutter/test/save_codec_test.dart: 잘리거나 모양이 다른 코드는 거절한다
+00:01 +10: /home/runner/work/meonjeo/meonjeo/flutter/test/save_codec_test.dart: 기록 한 줄 요약이 웹판과 글자까지 같다
+00:01 +11: /home/runner/work/meonjeo/meonjeo/flutter/test/save_codec_test.dart: 달력과 레벨
+00:01 +12: All tests passed!

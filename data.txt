@@ -1,0 +1,24 @@
+자료 23개 파일, 1571 KB, 손으로 옮길 함수 259곳, 못 읽은 파일 0개
+  data.js       32 KB  함수   0  SCRIPT CHAT POPS TELS CAUGHT FILL MENU DICT
+  more.js       32 KB  함수   0  MORE STORY POPS2 CHAT2 DICT2
+  talk.js       59 KB  함수   0  TALK CHAT3 POPS4
+  talk2.js      27 KB  함수   0  TALK2 CHAT4 POPS5
+  extra.js      35 KB  함수   0  POPS3 TOOL TOUCH GONE MEET NOTES
+  world.js      21 KB  함수   0  WAGE RISE DED RENT LIVE OTCAP ONTIME LIFE …(24)
+  plus.js        4 KB  함수  11  LOOK FACES INK STICK MISSION MOVE FOE HITS …(9)
+  life.js       19 KB  함수 131  ADD MUL YEAR CAL WD MD QD YD …(28)
+  love.js       12 KB  함수   0  LNAME LFACE LOVE DATES LCHAT
+  away.js        7 KB  함수   1  OFFN PERDIEM FIELD TRIP REST
+  chatre.js      9 KB  함수   0  CHATRE
+  talk3.js      18 KB  함수   0  TALK3
+  talk4.js      14 KB  함수   0  TALK4
+  talk6.js      84 KB  함수   0  TALK6 AGAIN LOOKS ECHO ONCE1 ONCEY
+  arc.js        17 KB  함수   0  PROJ BIGW RELUP ARC
+  chance.js      5 KB  함수   0  CHM CHANCE
+  stuff.js      25 KB  함수   0  BAG GTAG GIFTS DATES2 HONEY HONEYA HONEYB DATESTEP
+  props.js       7 KB  함수  13  PSLOT PMAX PTIER PROPS PROPALL PDIG
+  happen.js     18 KB  함수   0  HGAP HAPS
+  after.js     150 KB  함수   0  AFTER TALK5 AFWHO HEIROUT SHOPMENU SHOPPRICE SHOPCREW SHOPCOL …(14)
+  leave.js      14 KB  함수  52  CALLSAY EXITS EXIT0 TACT TITLE STEPS PEOPLE NPCACT …(16)
+  next.js       21 KB  함수  44  FIRM FIRM0 PAST PASTQ FIRMD CNAME TAIL LASTQ …(11)
+  game.js      941 KB  함수   7  WORDS WHO ROOM EV POP TEL TALE TALES …(73)
