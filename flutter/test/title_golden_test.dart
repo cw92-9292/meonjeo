@@ -1,7 +1,6 @@
 // 첫 화면을 그림으로 떠서 test/goldens 에 둡니다. 깃헙 빌드가 이 그림을 ci-flutter 가지에 올려,
 // 플러터를 직접 돌리지 않고도 화면이 어떻게 나오는지 볼 수 있습니다.
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

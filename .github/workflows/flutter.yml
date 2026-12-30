@@ -56,12 +56,14 @@ jobs:
 
       - name: 검사
         run: |
+          set +e
           flutter analyze --no-fatal-infos 2>&1 | tee "$RUNNER_TEMP/rep/analyze.txt"
           echo "analyze=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
 
       - name: 시험
         if: always()
         run: |
+          set +e
           flutter test --update-goldens --reporter expanded 2>&1 | tee "$RUNNER_TEMP/rep/test.txt"
           echo "test=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
           mkdir -p "$RUNNER_TEMP/rep/goldens" "$RUNNER_TEMP/rep/out"
@@ -71,6 +73,7 @@ jobs:
       - name: 시험용 앱(APK) 만들기
         if: always()
         run: |
+          set +e
           flutter build apk --debug 2>&1 | tail -n 60 | tee "$RUNNER_TEMP/rep/apk.txt"
           echo "apk=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
           ls -la build/app/outputs/flutter-apk/ 2>/dev/null | tee -a "$RUNNER_TEMP/rep/apk.txt" || true

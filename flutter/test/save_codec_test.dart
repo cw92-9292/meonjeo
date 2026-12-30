@@ -62,7 +62,8 @@ void main() {
 
   test('달력과 레벨', () {
     expect(dayLabel(0), '1월 첫째 주 월요일');
-    expect(dayLabel(1080, 6), '7월 첫째 주 월요일');
+    expect(dayLabel(1080), '7월 첫째 주 월요일');
+    expect(dayLabel(1080, 6), '1월 첫째 주 월요일');
     expect(yearOf(1080), 5);
     expect(lvOf(0), 1);
     expect(lvOf(51), 1);
