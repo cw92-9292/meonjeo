@@ -1,0 +1,101 @@
+# 플러터판: 검사, 시험, 시험용 APK. 결과(검사 글, 화면 그림)는 ci-flutter 가지에 올립니다.
+name: 플러터판
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'flutter/**'
+      - '.github/workflows/flutter.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: flutter-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: flutter
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: 준비
+        run: |
+          mkdir -p "$RUNNER_TEMP/rep"
+          flutter --version 2>&1 | tee "$RUNNER_TEMP/rep/version.txt"
+          # 웹판의 대사와 자료를 꺼냄
+          node tools/data.mjs 2>&1 | tee "$RUNNER_TEMP/rep/data.txt"
+          # 플랫폼 폴더는 매번 새로 만듦. 웹판을 감싼 앱과 함께 깔 수 있게 ID 를 달리함
+          mkdir -p "$RUNNER_TEMP/keep" && cp -r lib test pubspec.yaml analysis_options.yaml "$RUNNER_TEMP/keep/"
+          flutter create --org com.meonjeogabo.next --project-name game --platforms android . > "$RUNNER_TEMP/rep/create.txt" 2>&1 || true
+          cp -r "$RUNNER_TEMP/keep/." .
+          rm -f test/widget_test.dart
+          sed -i 's/android:label="game"/android:label="먼저 가보겠습니다 β"/' android/app/src/main/AndroidManifest.xml || true
+          flutter pub get 2>&1 | tail -n 20 | tee "$RUNNER_TEMP/rep/pubget.txt"
+
+      - name: 검사
+        run: |
+          flutter analyze --no-fatal-infos 2>&1 | tee "$RUNNER_TEMP/rep/analyze.txt"
+          echo "analyze=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
+
+      - name: 시험
+        if: always()
+        run: |
+          flutter test --update-goldens --reporter expanded 2>&1 | tee "$RUNNER_TEMP/rep/test.txt"
+          echo "test=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
+          mkdir -p "$RUNNER_TEMP/rep/goldens" "$RUNNER_TEMP/rep/out"
+          cp test/goldens/*.png "$RUNNER_TEMP/rep/goldens/" 2>/dev/null || true
+          cp build/ci-out/* "$RUNNER_TEMP/rep/out/" 2>/dev/null || true
+
+      - name: 시험용 앱(APK) 만들기
+        if: always()
+        run: |
+          flutter build apk --debug 2>&1 | tail -n 60 | tee "$RUNNER_TEMP/rep/apk.txt"
+          echo "apk=${PIPESTATUS[0]}" >> "$RUNNER_TEMP/rep/status.txt"
+          ls -la build/app/outputs/flutter-apk/ 2>/dev/null | tee -a "$RUNNER_TEMP/rep/apk.txt" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: meonjeo-flutter-debug-apk
+          path: flutter/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: warn
+
+      - name: 결과를 ci-flutter 가지에 올리기
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/rep"
+          echo "sha=${GITHUB_SHA}" >> status.txt
+          git init -q -b ci-flutter
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "플러터 검사 결과 ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-flutter
+
+      - name: 하나라도 실패했으면 실패로 표시
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/rep/status.txt"
+          ! grep -Eq '^(analyze|test|apk)=[1-9]' "$RUNNER_TEMP/rep/status.txt"

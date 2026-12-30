@@ -1,0 +1,18 @@
+# 플랫폼 폴더는 지금 단계에서는 깃헙 빌드가 매번 새로 만듭니다
+/android/
+/ios/
+/web/
+/linux/
+/macos/
+/windows/
+.dart_tool/
+.packages
+build/
+pubspec.lock
+.metadata
+*.iml
+.idea/
+.flutter-plugins
+.flutter-plugins-dependencies
+/assets/data/
+/test/goldens/*.png

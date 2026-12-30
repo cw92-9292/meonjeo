@@ -1,0 +1,1281 @@
+{
+ "saves": [
+  {
+   "file": "save_d6.txt",
+   "chars": 2339,
+   "d": 6,
+   "name": "유정",
+   "sum": "1년 차 1월 둘째 주 화요일 · 사원 Lv 2 · 4,777,000원",
+   "khash": "g5muey8cn1",
+   "jsonChars": 5203,
+   "keys": 36,
+   "logLen": 6
+  },
+  {
+   "file": "save_d300.txt",
+   "chars": 32359,
+   "d": 300,
+   "name": "유정",
+   "sum": "2년 차 4월 첫째 주 월요일 · 대리 Lv 33 · 3,594만 원",
+   "khash": "yrtomrr8hb",
+   "jsonChars": 105940,
+   "keys": 36,
+   "logLen": 300
+  },
+  {
+   "file": "save_kt0.txt",
+   "chars": 140,
+   "d": 3,
+   "name": "가나다"
+  }
+ ],
+ "hashes": [
+  [
+   "",
+   "wvjl67o803"
+  ],
+  [
+   "a",
+   "262p94epp1d"
+  ],
+  [
+   "abc",
+   "1dtlchkfkb1"
+  ],
+  [
+   "KT1.AAAA",
+   "1s1odfyyf94"
+  ],
+  [
+   "먼저 가보겠습니다",
+   "2eimg0wvpz9"
+  ],
+  [
+   "오늘 몇 시에 퇴근했어?",
+   "10q5au6zi70"
+  ],
+  [
+   "😀 이모지와 한글 mix 123",
+   "6tu8vxcy5h"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ymivxkut0y"
+  ],
+  [
+   "gift:test-code-0000",
+   "nf1fifz38a"
+  ]
+ ],
+ "sums": [
+  {
+   "o": {
+    "C": {
+     "d": 0,
+     "sm": 0,
+     "rk": 5,
+     "xp": 0,
+     "coin": 0,
+     "won": 1
+    }
+   },
+   "sum": "1년 차 1월 첫째 주 월요일 · 대리 Lv 1 · 0원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1,
+     "sm": 3,
+     "rk": 8,
+     "xp": 49,
+     "coin": 1,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 4월 첫째 주 화요일 · 부장 Lv 1 · 2,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 4,
+     "sm": 11,
+     "rk": 1,
+     "xp": 50,
+     "coin": 37,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 12월 첫째 주 금요일 · 사원 Lv 1 · 74,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 5,
+     "sm": 0,
+     "rk": 5,
+     "xp": 51,
+     "coin": 499,
+     "won": 0
+    },
+    "S": {
+     "coin": 50000000
+    }
+   },
+   "sum": "1년 차 1월 둘째 주 월요일 · 대리 Lv 1 · 1,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 19,
+     "sm": 5,
+     "rk": 5,
+     "xp": 107,
+     "coin": 500,
+     "won": 1
+    }
+   },
+   "sum": "1년 차 6월 넷째 주 금요일 · 대리 Lv 2 · 500원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 20,
+     "sm": 3,
+     "rk": 1,
+     "xp": 108,
+     "coin": 4999,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 5월 첫째 주 월요일 · 사원 Lv 3 · 9,998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 239,
+     "sm": 0,
+     "rk": 7,
+     "xp": 10000,
+     "coin": 5000,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 12월 넷째 주 금요일 · 차장 Lv 60 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 240,
+     "sm": 1,
+     "rk": 8,
+     "xp": 6555,
+     "coin": 5001,
+     "won": 0
+    }
+   },
+   "sum": "2년 차 2월 첫째 주 월요일 · 부장 Lv 47 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 241,
+     "sm": 10,
+     "rk": 1,
+     "xp": 5175,
+     "coin": 49999,
+     "won": 1
+    }
+   },
+   "sum": "2년 차 11월 첫째 주 화요일 · 사원 Lv 40 · 49,999원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2159,
+     "sm": 0,
+     "rk": 6,
+     "xp": 21958,
+     "coin": 50000,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 12월 넷째 주 금요일 · 과장 Lv 94 · 1억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2160,
+     "sm": 4,
+     "rk": 9,
+     "xp": 16477,
+     "coin": 123456,
+     "won": 0
+    },
+    "S": {
+     "coin": 200000
+    }
+   },
+   "sum": "10년 차 5월 첫째 주 월요일 · 회장 Lv 80 · 4억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2500,
+     "sm": 11,
+     "rk": 6,
+     "xp": 8125,
+     "coin": 199999.5,
+     "won": 0
+    }
+   },
+   "sum": "11년 차 5월 첫째 주 월요일 · 과장 Lv 53 · 3억 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1892,
+     "sm": 0,
+     "rk": 8,
+     "xp": 11648,
+     "coin": 200000,
+     "won": 1
+    }
+   },
+   "sum": "8년 차 11월 셋째 주 수요일 · 부장 Lv 65 · 200,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1708,
+     "sm": 10,
+     "rk": 3,
+     "xp": 20859,
+     "coin": 2500000,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 12월 둘째 주 목요일 · 주임 Lv 91 · 50억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1110,
+     "sm": 7,
+     "rk": 8,
+     "xp": 28964,
+     "coin": 49999999,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 3월 셋째 주 월요일 · 부장 Lv 109 · 999억 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 799,
+     "sm": 0,
+     "rk": 2,
+     "xp": 13059,
+     "coin": 50000000,
+     "won": 0
+    }
+   },
+   "sum": "4년 차 4월 넷째 주 금요일 · 주임 Lv 70 · 1,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1963,
+     "sm": 9,
+     "rk": 3,
+     "xp": 21243,
+     "coin": 600000000,
+     "won": 1
+    }
+   },
+   "sum": "9년 차 12월 첫째 주 목요일 · 주임 Lv 92 · 6억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2380,
+     "sm": 5,
+     "rk": 6,
+     "xp": 29838,
+     "coin": -350,
+     "won": 0
+    },
+    "S": {
+     "coin": 50000
+    }
+   },
+   "sum": "10년 차 5월 첫째 주 월요일 · 과장 Lv 111 · 1억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2009,
+     "sm": 0,
+     "rk": 0,
+     "xp": 18516,
+     "coin": -60000,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 5월 둘째 주 금요일 · 인턴 Lv 85 · −1억 2,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1509,
+     "sm": 5,
+     "rk": 1,
+     "xp": 8110,
+     "coin": 0,
+     "won": 0
+    }
+   },
+   "sum": "7년 차 9월 둘째 주 금요일 · 사원 Lv 53 · 0원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 591,
+     "sm": 7,
+     "rk": 5,
+     "xp": 6903,
+     "coin": 1,
+     "won": 1
+    }
+   },
+   "sum": "3년 차 1월 셋째 주 화요일 · 대리 Lv 48 · 1원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1968,
+     "sm": 0,
+     "rk": 8,
+     "xp": 7478,
+     "coin": 37,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 3월 둘째 주 목요일 · 부장 Lv 50 · 74,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1075,
+     "sm": 5,
+     "rk": 0,
+     "xp": 3218,
+     "coin": 499,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 11월 넷째 주 월요일 · 인턴 Lv 30 · 998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1238,
+     "sm": 9,
+     "rk": 2,
+     "xp": 6866,
+     "coin": 500,
+     "won": 0
+    }
+   },
+   "sum": "6년 차 11월 넷째 주 목요일 · 주임 Lv 48 · 1,000,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 23,
+     "sm": 0,
+     "rk": 4,
+     "xp": 1640,
+     "coin": 4999,
+     "won": 1
+    },
+    "S": {
+     "coin": 5000
+    }
+   },
+   "sum": "1년 차 2월 첫째 주 목요일 · 대리 Lv 19 · 5,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 691,
+     "sm": 4,
+     "rk": 4,
+     "xp": 26114,
+     "coin": 5000,
+     "won": 0
+    }
+   },
+   "sum": "3년 차 3월 셋째 주 화요일 · 대리 Lv 103 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1541,
+     "sm": 10,
+     "rk": 2,
+     "xp": 28049,
+     "coin": 5001,
+     "won": 0
+    }
+   },
+   "sum": "7년 차 4월 첫째 주 화요일 · 주임 Lv 107 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 197,
+     "sm": 0,
+     "rk": 4,
+     "xp": 7400,
+     "coin": 49999,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 10월 넷째 주 수요일 · 대리 Lv 50 · 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1666,
+     "sm": 0,
+     "rk": 4,
+     "xp": 25260,
+     "coin": 50000,
+     "won": 1
+    }
+   },
+   "sum": "7년 차 12월 둘째 주 화요일 · 대리 Lv 101 · 50,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1141,
+     "sm": 0,
+     "rk": 2,
+     "xp": 8992,
+     "coin": 123456,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 10월 첫째 주 화요일 · 주임 Lv 56 · 2억 4,691만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1031,
+     "sm": 0,
+     "rk": 5,
+     "xp": 7074,
+     "coin": 199999.5,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 4월 셋째 주 화요일 · 대리 Lv 49 · 3억 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 338,
+     "sm": 7,
+     "rk": 5,
+     "xp": 3287,
+     "coin": 200000,
+     "won": 0
+    },
+    "S": {
+     "coin": 499
+    }
+   },
+   "sum": "2년 차 12월 넷째 주 목요일 · 대리 Lv 30 · 998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1432,
+     "sm": 6,
+     "rk": 3,
+     "xp": 27916,
+     "coin": 2500000,
+     "won": 1
+    }
+   },
+   "sum": "6년 차 6월 셋째 주 수요일 · 주임 Lv 107 · 2,500,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 217,
+     "sm": 0,
+     "rk": 6,
+     "xp": 20701,
+     "coin": 49999999,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 11월 넷째 주 수요일 · 과장 Lv 91 · 999억 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2173,
+     "sm": 0,
+     "rk": 6,
+     "xp": 26690,
+     "coin": 50000000,
+     "won": 0
+    }
+   },
+   "sum": "10년 차 1월 셋째 주 목요일 · 과장 Lv 104 · 1,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2067,
+     "sm": 10,
+     "rk": 4,
+     "xp": 7402,
+     "coin": 600000000,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 6월 둘째 주 수요일 · 대리 Lv 50 · 1조 2,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 691,
+     "sm": 0,
+     "rk": 1,
+     "xp": 25555,
+     "coin": -350,
+     "won": 1
+    }
+   },
+   "sum": "3년 차 11월 셋째 주 화요일 · 사원 Lv 102 · −350원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1251,
+     "sm": 1,
+     "rk": 7,
+     "xp": 7189,
+     "coin": -60000,
+     "won": 0
+    }
+   },
+   "sum": "6년 차 4월 셋째 주 화요일 · 차장 Lv 49 · −1억 2,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2376,
+     "sm": 1,
+     "rk": 7,
+     "xp": 25674,
+     "coin": 0,
+     "won": 0
+    },
+    "S": {
+     "coin": 0
+    }
+   },
+   "sum": "10년 차 12월 넷째 주 화요일 · 차장 Lv 102 · 0원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1789,
+     "sm": 0,
+     "rk": 4,
+     "xp": 17680,
+     "coin": 1,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 6월 둘째 주 금요일 · 대리 Lv 83 · 2,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1470,
+     "sm": 3,
+     "rk": 0,
+     "xp": 3335,
+     "coin": 37,
+     "won": 1
+    }
+   },
+   "sum": "7년 차 5월 셋째 주 월요일 · 인턴 Lv 31 · 37원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2019,
+     "sm": 4,
+     "rk": 0,
+     "xp": 4466,
+     "coin": 499,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 9월 넷째 주 금요일 · 인턴 Lv 37 · 998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 699,
+     "sm": 0,
+     "rk": 1,
+     "xp": 26437,
+     "coin": 500,
+     "won": 0
+    }
+   },
+   "sum": "3년 차 11월 넷째 주 금요일 · 사원 Lv 104 · 1,000,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1089,
+     "sm": 4,
+     "rk": 6,
+     "xp": 12507,
+     "coin": 4999,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 11월 둘째 주 금요일 · 과장 Lv 68 · 9,998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1954,
+     "sm": 6,
+     "rk": 9,
+     "xp": 3036,
+     "coin": 5000,
+     "won": 1
+    }
+   },
+   "sum": "9년 차 8월 셋째 주 금요일 · 회장 Lv 29 · 5,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1807,
+     "sm": 0,
+     "rk": 2,
+     "xp": 10656,
+     "coin": 5001,
+     "won": 0
+    },
+    "S": {
+     "coin": 600000000
+    }
+   },
+   "sum": "8년 차 7월 둘째 주 수요일 · 주임 Lv 62 · 1조 2,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1519,
+     "sm": 4,
+     "rk": 6,
+     "xp": 3825,
+     "coin": 49999,
+     "won": 0
+    }
+   },
+   "sum": "7년 차 8월 넷째 주 금요일 · 과장 Lv 33 · 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2036,
+     "sm": 2,
+     "rk": 9,
+     "xp": 14415,
+     "coin": 50000,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 8월 넷째 주 화요일 · 회장 Lv 74 · 1억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1966,
+     "sm": 0,
+     "rk": 4,
+     "xp": 22647,
+     "coin": 123456,
+     "won": 1
+    }
+   },
+   "sum": "9년 차 3월 둘째 주 화요일 · 대리 Lv 95 · 123,456원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1201,
+     "sm": 11,
+     "rk": 0,
+     "xp": 2429,
+     "coin": 199999.5,
+     "won": 0
+    }
+   },
+   "sum": "6년 차 12월 첫째 주 화요일 · 인턴 Lv 25 · 3억 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2144,
+     "sm": 3,
+     "rk": 9,
+     "xp": 17666,
+     "coin": 200000,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 3월 첫째 주 금요일 · 회장 Lv 83 · 4억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1979,
+     "sm": 0,
+     "rk": 4,
+     "xp": 462,
+     "coin": 2500000,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 3월 넷째 주 금요일 · 대리 Lv 8 · 50억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1251,
+     "sm": 6,
+     "rk": 9,
+     "xp": 9788,
+     "coin": 49999999,
+     "won": 1
+    },
+    "S": {
+     "coin": 2500000
+    }
+   },
+   "sum": "6년 차 9월 셋째 주 화요일 · 회장 Lv 59 · 2,500,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 554,
+     "sm": 6,
+     "rk": 4,
+     "xp": 6284,
+     "coin": 50000000,
+     "won": 0
+    }
+   },
+   "sum": "3년 차 10월 셋째 주 금요일 · 대리 Lv 45 · 1,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 212,
+     "sm": 0,
+     "rk": 1,
+     "xp": 12879,
+     "coin": 600000000,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 11월 셋째 주 수요일 · 사원 Lv 69 · 1조 2,000억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1413,
+     "sm": 4,
+     "rk": 6,
+     "xp": 28927,
+     "coin": -350,
+     "won": 0
+    }
+   },
+   "sum": "6년 차 3월 셋째 주 목요일 · 과장 Lv 109 · −700,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 753,
+     "sm": 10,
+     "rk": 6,
+     "xp": 28117,
+     "coin": -60000,
+     "won": 1
+    }
+   },
+   "sum": "4년 차 12월 셋째 주 목요일 · 과장 Lv 107 · −60,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1501,
+     "sm": 0,
+     "rk": 5,
+     "xp": 1682,
+     "coin": 0,
+     "won": 0
+    }
+   },
+   "sum": "7년 차 4월 첫째 주 화요일 · 대리 Lv 20 · 0원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2071,
+     "sm": 4,
+     "rk": 0,
+     "xp": 29265,
+     "coin": 1,
+     "won": 0
+    }
+   },
+   "sum": "9년 차 12월 셋째 주 화요일 · 인턴 Lv 110 · 2,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 600,
+     "sm": 0,
+     "rk": 5,
+     "xp": 16090,
+     "coin": 37,
+     "won": 0
+    },
+    "S": {
+     "coin": 123456
+    }
+   },
+   "sum": "3년 차 7월 첫째 주 월요일 · 대리 Lv 79 · 2억 4,691만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2259,
+     "sm": 0,
+     "rk": 7,
+     "xp": 14234,
+     "coin": 499,
+     "won": 1
+    }
+   },
+   "sum": "10년 차 5월 넷째 주 금요일 · 차장 Lv 73 · 499원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2192,
+     "sm": 2,
+     "rk": 0,
+     "xp": 10974,
+     "coin": 500,
+     "won": 0
+    }
+   },
+   "sum": "10년 차 4월 셋째 주 수요일 · 인턴 Lv 63 · 1,000,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1139,
+     "sm": 9,
+     "rk": 5,
+     "xp": 20926,
+     "coin": 4999,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 6월 넷째 주 금요일 · 대리 Lv 91 · 9,998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2308,
+     "sm": 0,
+     "rk": 7,
+     "xp": 24108,
+     "coin": 5000,
+     "won": 0
+    }
+   },
+   "sum": "10년 차 8월 둘째 주 목요일 · 차장 Lv 99 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1687,
+     "sm": 11,
+     "rk": 5,
+     "xp": 11461,
+     "coin": 5001,
+     "won": 1
+    }
+   },
+   "sum": "8년 차 12월 둘째 주 수요일 · 대리 Lv 65 · 5,001원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2351,
+     "sm": 4,
+     "rk": 9,
+     "xp": 12866,
+     "coin": 49999,
+     "won": 0
+    }
+   },
+   "sum": "10년 차 2월 셋째 주 화요일 · 회장 Lv 69 · 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1609,
+     "sm": 0,
+     "rk": 5,
+     "xp": 4829,
+     "coin": 50000,
+     "won": 0
+    },
+    "S": {
+     "coin": 5001
+    }
+   },
+   "sum": "7년 차 9월 둘째 주 금요일 · 대리 Lv 39 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1558,
+     "sm": 9,
+     "rk": 9,
+     "xp": 25652,
+     "coin": 123456,
+     "won": 0
+    }
+   },
+   "sum": "7년 차 3월 넷째 주 목요일 · 회장 Lv 102 · 2억 4,691만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 355,
+     "sm": 11,
+     "rk": 4,
+     "xp": 15107,
+     "coin": 199999.5,
+     "won": 1
+    }
+   },
+   "sum": "2년 차 5월 넷째 주 월요일 · 대리 Lv 76 · 200,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 287,
+     "sm": 0,
+     "rk": 0,
+     "xp": 2599,
+     "coin": 200000,
+     "won": 0
+    }
+   },
+   "sum": "2년 차 3월 둘째 주 수요일 · 인턴 Lv 26 · 4억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1846,
+     "sm": 4,
+     "rk": 2,
+     "xp": 2312,
+     "coin": 2500000,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 1월 둘째 주 화요일 · 주임 Lv 24 · 50억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 825,
+     "sm": 2,
+     "rk": 5,
+     "xp": 27933,
+     "coin": 49999999,
+     "won": 0
+    }
+   },
+   "sum": "4년 차 8월 둘째 주 월요일 · 대리 Lv 107 · 999억 9,999만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 6,
+     "sm": 0,
+     "rk": 0,
+     "xp": 1501,
+     "coin": 50000000,
+     "won": 1
+    }
+   },
+   "sum": "1년 차 1월 둘째 주 화요일 · 인턴 Lv 18 · 5,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2130,
+     "sm": 9,
+     "rk": 6,
+     "xp": 11677,
+     "coin": 600000000,
+     "won": 0
+    },
+    "S": {
+     "coin": 500
+    }
+   },
+   "sum": "9년 차 8월 셋째 주 월요일 · 과장 Lv 65 · 1,000,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1891,
+     "sm": 10,
+     "rk": 2,
+     "xp": 26493,
+     "coin": -350,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 9월 셋째 주 화요일 · 주임 Lv 104 · −700,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 152,
+     "sm": 0,
+     "rk": 1,
+     "xp": 16616,
+     "coin": -60000,
+     "won": 0
+    }
+   },
+   "sum": "1년 차 8월 셋째 주 수요일 · 사원 Lv 80 · −1억 2,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2104,
+     "sm": 9,
+     "rk": 9,
+     "xp": 187,
+     "coin": 0,
+     "won": 1
+    }
+   },
+   "sum": "9년 차 7월 첫째 주 금요일 · 회장 Lv 4 · 0원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1716,
+     "sm": 1,
+     "rk": 6,
+     "xp": 26587,
+     "coin": 1,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 3월 넷째 주 화요일 · 과장 Lv 104 · 2,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1818,
+     "sm": 0,
+     "rk": 0,
+     "xp": 21425,
+     "coin": 37,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 7월 넷째 주 목요일 · 인턴 Lv 92 · 74,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1783,
+     "sm": 3,
+     "rk": 9,
+     "xp": 24548,
+     "coin": 499,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 9월 첫째 주 목요일 · 회장 Lv 99 · 998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2318,
+     "sm": 9,
+     "rk": 8,
+     "xp": 21372,
+     "coin": 500,
+     "won": 1
+    },
+    "S": {
+     "coin": 1
+    }
+   },
+   "sum": "10년 차 5월 넷째 주 목요일 · 부장 Lv 92 · 1원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1601,
+     "sm": 0,
+     "rk": 6,
+     "xp": 28973,
+     "coin": 4999,
+     "won": 0
+    }
+   },
+   "sum": "7년 차 9월 첫째 주 화요일 · 과장 Lv 109 · 9,998,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 576,
+     "sm": 2,
+     "rk": 6,
+     "xp": 875,
+     "coin": 5000,
+     "won": 0
+    }
+   },
+   "sum": "3년 차 7월 넷째 주 화요일 · 과장 Lv 12 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1362,
+     "sm": 2,
+     "rk": 5,
+     "xp": 26693,
+     "coin": 5001,
+     "won": 0
+    }
+   },
+   "sum": "6년 차 11월 첫째 주 수요일 · 대리 Lv 104 · 1,000만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 2073,
+     "sm": 0,
+     "rk": 1,
+     "xp": 17081,
+     "coin": 49999,
+     "won": 1
+    }
+   },
+   "sum": "9년 차 8월 셋째 주 목요일 · 사원 Lv 81 · 49,999원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1251,
+     "sm": 11,
+     "rk": 3,
+     "xp": 18584,
+     "coin": 50000,
+     "won": 0
+    }
+   },
+   "sum": "6년 차 2월 셋째 주 화요일 · 주임 Lv 85 · 1억 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1197,
+     "sm": 4,
+     "rk": 5,
+     "xp": 10291,
+     "coin": 123456,
+     "won": 0
+    }
+   },
+   "sum": "5년 차 4월 넷째 주 수요일 · 대리 Lv 61 · 2억 4,691만 원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 879,
+     "sm": 0,
+     "rk": 5,
+     "xp": 13949,
+     "coin": 199999.5,
+     "won": 0
+    },
+    "S": {
+     "coin": -350
+    }
+   },
+   "sum": "4년 차 8월 넷째 주 금요일 · 대리 Lv 72 · −700,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 210,
+     "sm": 4,
+     "rk": 9,
+     "xp": 25906,
+     "coin": 200000,
+     "won": 1
+    }
+   },
+   "sum": "1년 차 3월 셋째 주 월요일 · 회장 Lv 102 · 200,000원"
+  },
+  {
+   "o": {
+    "C": {
+     "d": 1876,
+     "sm": 1,
+     "rk": 4,
+     "xp": 11242,
+     "coin": 2500000,
+     "won": 0
+    }
+   },
+   "sum": "8년 차 11월 넷째 주 화요일 · 대리 Lv 64 · 50억 원"
+  }
+ ]
+}
