@@ -597,3 +597,16 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .elb i{display:block;height:100%;width:0;background:var(--teal)}
 .elb.elw i{background:var(--sun)}
 #elb{touch-action:manipulation;min-height:64px;font-size:22px}
+/* 0.99.49 근무 중 놀이: 결재 도장, 졸음 참기 */
+#mgo{position:fixed;inset:0;z-index:61;background:rgba(23,16,42,.84);display:grid;place-items:center;padding:16px}
+.mgw{width:100%;max-width:340px}
+.mgw h2{margin:0 0 6px}
+.mgb{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mgq{font-size:14px;min-height:1.45em;margin:0}
+.mgt{position:relative;height:34px;border:3px solid var(--line);background:#fff}
+.mgz{position:absolute;top:0;bottom:0;background:#9fd8c0}
+.mgm{position:absolute;top:-5px;bottom:-5px;width:6px;margin-left:-3px;background:var(--line)}
+.mgm.ok{background:var(--teal)}
+.mgm.no{background:var(--sun)}
+.mgl{display:flex;justify-content:space-between;font-size:12px;margin-top:-6px}
+#mgg{min-height:60px;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}
