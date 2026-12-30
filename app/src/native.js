@@ -3,12 +3,15 @@
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
+import { tune } from './tune.js';
 
 const BACK = 'com.meonjeogabo.game://login';
 const SITE = 'https://cw92-9292.github.io/meonjeo/';
 
 if (Capacitor.isNativePlatform()) {
   window.NATIVE = { on: true, back: BACK, open: url => Browser.open({ url }) };
+  tune({ light: () => Haptics.impact({ style: ImpactStyle.Light }), medium: () => Haptics.impact({ style: ImpactStyle.Medium }), vibrate: ms => Haptics.vibrate({ duration: ms }) });
   const closed = () => dispatchEvent(new Event('kt-login-closed'));
 
   // 구글 → 게임 서버 → 앱 주소로 돌아옴. 세션이 생기면 화면을 다시 읽어 로그인한 채로 시작

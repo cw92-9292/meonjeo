@@ -1,4 +1,5 @@
 'use strict';
+/* 0.99.41 Apple 로그인: netcfg.js 의 apple 이 참일 때만 단추가 보임. 아이폰 앱은 다른 로그인이 있으면 Apple 로그인도 있어야 함 */
 /* 0.99.39 앱(Capacitor)에서는 구글 화면을 바깥 브라우저로 열고 앱 주소(NATIVE.back)로 돌아온 code 를 세션으로 바꿈.
    계정 삭제(erase)는 server/schema.sql 의 delete_me 를 부름: 계정이 지워지면 그 사람의 saves 줄도 함께 지워짐 */
 /* 0.99.29 게임 서버(Supabase)와 구글 로그인. Claude 밖에서 돌 때만 씀: 내 웹 주소, 앱.
@@ -37,10 +38,10 @@ const NET = (() => {
       onSnapshot: (f, g) => { cb = f; eb = g; tell(); document.addEventListener('visibilitychange', wake); addEventListener('focus', wake); timer = setInterval(wake, 60000); return () => { stop = 1; clearInterval(timer); document.removeEventListener('visibilitychange', wake); removeEventListener('focus', wake); }; }
     };
   };
-  const signIn = async () => { await start(); const a = nat(); const { data, error } = await cli.auth.signInWithOAuth({ provider: 'google', options: a ? { redirectTo: a.back, skipBrowserRedirect: true } : { redirectTo: location.origin + location.pathname } }); if (error) throw error; if (a) { if (!data?.url) throw new Error('url'); await a.open(data.url); } };
+  const signIn = async (prov = 'google') => { await start(); const a = nat(); const { data, error } = await cli.auth.signInWithOAuth({ provider: prov === 'apple' ? 'apple' : 'google', options: a ? { redirectTo: a.back, skipBrowserRedirect: true } : { redirectTo: location.origin + location.pathname } }); if (error) throw error; if (a) { if (!data?.url) throw new Error('url'); await a.open(data.url); } };
   // 앱: 구글에서 앱 주소로 돌아오면 native.js 가 부름. 세션이 생기면 true
   const back = async url => { try { await start(); const code = new URL(url).searchParams.get('code'); if (!code) return false; const { error } = await cli.auth.exchangeCodeForSession(code); return !error; } catch { return false; } };
   const erase = async () => { await start(); const { error, status } = await cli.rpc('delete_me'); if (error) throw err(error, status); try { await cli.auth.signOut({ scope: 'local' }); } catch {} ses = null; };
   const signOut = async () => { await start(); try { await cli.auth.signOut({ scope: 'local' }); } finally { ses = null; } };
-  return { on, start, collection, signIn, signOut, back, erase, get who() { return ses?.user?.email || ''; }, get id() { return ses?.user?.id || ''; }, take: () => { const m = msg; msg = ''; return m; } };
+  return { on, start, collection, signIn, signOut, back, erase, get who() { return ses?.user?.email || ''; }, get apple() { return !!cfg.apple; }, get via() { return ses?.user?.app_metadata?.provider || ''; }, get id() { return ses?.user?.id || ''; }, take: () => { const m = msg; msg = ''; return m; } };
 })();

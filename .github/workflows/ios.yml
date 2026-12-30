@@ -1,0 +1,81 @@
+# 게임 파일을 아이폰 앱으로 감싸 빌드합니다.
+# 지금은 서명 없이 시뮬레이터용으로만 빌드해 프로젝트가 깨지지 않았는지 봅니다. 결과 글은 ci-ios 가지에 올립니다.
+# 스토어용 빌드는 애플 개발자 계정이 생긴 뒤에 서명 정보를 Secrets 로 받아 더합니다.
+name: 아이폰 앱
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '*.js'
+      - '*.html'
+      - '*.css'
+      - 'vendor/**'
+      - 'version.json'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: 게임 파일 모으기
+        working-directory: app
+        run: |
+          npm ci
+          npm run sync:ios
+
+      - name: 시뮬레이터용 빌드(서명 없음)
+        working-directory: app/ios/App
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/rep"
+          V=$(node -p "require('../../../version.json').v")
+          CODE=$(node -p "const p = require('../../../version.json').v.split('.').map(Number); p[0] * 10000 + p[1] * 100 + p[2]")
+          { sw_vers; xcodebuild -version; echo "판 $V ($CODE)"; xcodebuild -list -project App.xcodeproj; } > "$RUNNER_TEMP/rep/version.txt" 2>&1
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="$CODE" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build-full.txt" 2>&1
+          echo "build=$?" > "$RUNNER_TEMP/rep/status.txt"
+          tail -n 120 "$RUNNER_TEMP/build-full.txt" > "$RUNNER_TEMP/rep/build.txt"
+          grep -nE "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" "$RUNNER_TEMP/build-full.txt" | head -n 80 > "$RUNNER_TEMP/rep/errors.txt"
+          find "$RUNNER_TEMP/dd/Build/Products" -maxdepth 2 -name "*.app" -exec du -sh {} \; >> "$RUNNER_TEMP/rep/version.txt" 2>/dev/null
+          /usr/libexec/PlistBuddy -c "Print" "$(find "$RUNNER_TEMP/dd/Build/Products" -maxdepth 2 -name "*.app" | head -n 1)/Info.plist" > "$RUNNER_TEMP/rep/infoplist.txt" 2>&1
+          true
+
+      - name: 결과를 ci-ios 가지에 올리기
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/rep"
+          echo "sha=${GITHUB_SHA}" >> status.txt
+          git init -q -b ci-ios
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "아이폰 빌드 결과 ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-ios
+
+      - name: 빌드가 실패했으면 실패로 표시
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/rep/status.txt"
+          grep -q '^build=0$' "$RUNNER_TEMP/rep/status.txt"

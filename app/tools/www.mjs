@@ -18,5 +18,13 @@ const at = h.indexOf('<script src="net.js');
 if (at < 0) throw new Error('index.html 에서 net.js 를 찾지 못했습니다');
 h = h.slice(0, at) + '<script src="native.js"></script>' + h.slice(at);
 writeFileSync(p, h);
+// 글꼴을 앱 안에 담음: 인터넷이 없어도 같은 글꼴로 보이고, 앱이 구글 글꼴 서버를 부르지 않음
+mkdirSync(join(www, 'fonts'));
+cpSync(join(root, 'flutter/assets/fonts/Jua-Regular.ttf'), join(www, 'fonts/Jua-Regular.ttf'));
+cpSync(join(root, 'flutter/assets/fonts/Jua-OFL.txt'), join(www, 'fonts/Jua-OFL.txt'));
+{ let h = readFileSync(p, 'utf8'); const n = h.length;
+  h = h.replace(/<link rel="preconnect"[^>]*>/g, '').replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<style>@font-face{font-family:"Jua";src:url(fonts/Jua-Regular.ttf) format("truetype");font-display:swap}</style>');
+  if (h.length === n || h.includes('fonts.googleapis.com')) throw new Error('index.html 의 글꼴 링크를 바꾸지 못했습니다');
+  writeFileSync(p, h); }
 const v = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).v;
 console.log(`www 준비: ${readdirSync(www).length}개 파일, 판 ${v}`);
