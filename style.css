@@ -432,7 +432,7 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .nar [data-tab=desk].in :is(.grid,.g3s:not(#props *)){grid-template-columns:repeat(2,minmax(0,1fr))!important}.low.wide [data-tab=desk].sc .ltab{grid-auto-rows:34px!important}.low.wide [data-tab=desk] .gtab.prt{grid-auto-rows:32px!important;margin-bottom:9px}.low.wide [data-tab=desk] .gd .btn{height:36px!important;min-height:36px!important}.nar #props .gd em{display:none}
 .ym span{flex:1 1 0;width:auto;height:16px}.nar [data-tab].in .pad,.nar .pad[data-tab].in{padding-top:7px!important;padding-bottom:6px}
 :root:not(.wide) [data-tab=day]>.scene,:root:not(.wide) [data-tab=desk]>.dkl>.scene{overflow:hidden}:root:not(.wide) [data-tab=day]>.scene canvas{margin-top:var(--dm,0)}:root:not(.wide) [data-tab=desk]:not(.in)>.dkl>.scene canvas{margin-top:var(--sy,0)}:root:not(.wide) [data-tab=desk].in.sc .scene canvas{margin-top:min(-38px,var(--sy,0px))}
-#sbt{flex:0 1 auto;min-width:0;overflow:hidden}.tiny:not(.wide) #home .tiles,.low.wide #home .tiles{grid-template-columns:1fr 1fr 1.36fr 1fr}
+#sbt{flex:0 1 auto;min-width:0;overflow:hidden}.tiny:not(.wide) #home .tiles,.low.wide #home .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiny:not(.wide) #home .tile .vf,.low.wide #home .tile .vf{display:none}.tiny:not(.wide) #home .tile .vs,.low.wide #home .tile .vs{display:inline}.tiny:not(.wide) #home .tile.t-coin b,.low.wide #home .tile.t-coin b{font-size:17px;letter-spacing:-.4px;line-height:1.5}
 #cred{position:absolute;inset:0;z-index:22;display:flex;flex-direction:column;background:#1b1636;color:#fff6e3;animation:fade .4s both}
 #cred canvas{display:block;width:100%;max-width:560px;margin:0 auto;flex:none;aspect-ratio:200/106}
 #crs{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);mask:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent)}#crs::-webkit-scrollbar{display:none}
@@ -663,3 +663,12 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .gall .gd b{min-height:2.7em!important;font-size:12.5px!important;padding:0 3px!important;line-height:1.35}
 .gall .gd .adv{font-size:11.5px;line-height:1.3;padding:0 3px}
 .gall .gd .btn{width:calc(100% - 10px)!important;min-height:36px!important;height:36px!important;font-size:12px!important;margin-top:auto;padding:4px 1px!important}
+
+/* 0.99.85 */
+.tile .vs{display:none}
+.tile{min-width:0}.tile b{overflow:hidden;text-overflow:clip}
+.rnn{display:inline-block;width:30px;text-align:right;font-weight:400}
+.rnx{justify-content:flex-end}
+/* 빨리 밀 때 끝이 번쩍이지 않게: 끝을 흐리던 가림막을 없앰(아래 화살표가 같은 일을 함) */
+.mdn,.mdn.mup{-webkit-mask-image:none!important;mask-image:none!important}
+#mored{transition:opacity .18s}
