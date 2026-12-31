@@ -610,3 +610,20 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .mgm.no{background:var(--sun)}
 .mgl{display:flex;justify-content:space-between;font-size:12px;margin-top:-6px}
 #mgg{min-height:60px;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}
+
+/* 0.99.52 답이 옮긴 퇴근 시각 */
+.stat .r{position:relative}
+#etd{position:absolute;right:0;top:calc(100% + 1px);z-index:6;white-space:nowrap;font-size:12px;line-height:1.35;padding:1px 5px;pointer-events:none;opacity:0;color:#2b2140;background:#ffd27a;box-shadow:0 0 0 2px var(--line)}
+#etd.ok{background:#7ff0c0}#etd.no{background:var(--red);color:#fff}
+#etd.on{animation:etd 2.1s var(--out) both}
+@keyframes etd{0%{opacity:0;transform:translateY(-8px) scale(.9)}12%{opacity:1;transform:translateY(0) scale(1.08)}22%{transform:scale(1)}82%{opacity:1}100%{opacity:0;transform:translateY(4px)}}
+/* 0.99.52 퇴근 기록표의 「오늘 얻은 것」 */
+#got{display:grid;gap:7px;margin:10px 14px 6px}#got[hidden]{display:none}
+#got .gh{margin:0;font-size:13px;color:#8a5a3c}
+#got .gq{padding:7px 10px;background:#fff;box-shadow:0 0 0 2px var(--line),0 0 0 4px #c98a55;margin:2px 4px;animation:gotin .4s var(--spring) both}
+#got .gq.t1{box-shadow:0 0 0 2px var(--line),0 0 0 4px #cfd6de}#got .gq.t2{box-shadow:0 0 0 2px var(--line),0 0 0 4px var(--gold)}#got .gq.t3{box-shadow:0 0 0 2px var(--line),0 0 0 4px #7ff0c0}
+#got .gq.k3{box-shadow:0 0 0 2px var(--line),0 0 0 4px #d6bcff}#got .gq.k4{box-shadow:0 0 0 2px var(--line),0 0 0 4px #ffd06b}#got .gq.k5{box-shadow:0 0 0 2px var(--line),0 0 0 4px #ff9fb4}
+#got .gq b{display:block;font-weight:400;color:#b5341f;font-size:15px;line-height:1.35}#got .gq span{display:block;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+#got .gq.pg{background:none;box-shadow:0 0 0 2px #cdb98f;padding:5px 10px}#got .gq.pg b{color:var(--line);font-size:13px}
+#got .gq i{display:block;height:6px;background:#e4cfa6;margin-top:4px}#got .gq u{display:block;height:100%;background:var(--teal)}
+@keyframes gotin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
