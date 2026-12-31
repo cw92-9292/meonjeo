@@ -641,3 +641,5 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 
 /* 0.99.81 탭 안의 둘째 제목: 첫 제목보다 한 단계 작게, 같은 굵기 */
 .payh{font-weight:700!important;font-size:18px!important;margin:24px 3px 2px!important}
+
+.hdup{display:none!important}
