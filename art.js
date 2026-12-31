@@ -100,7 +100,7 @@ function stage(cv, lh, draw, lw = LW) { const dpr = Math.min(4, globalThis.devic
   /* 0.99.56 직업 편의 일터: 카페. 손님 쪽에서 바를 바라봄. 뒤 작업대에 커피 머신·그라인더·개수대, 앞 매대에 쇼케이스·포스·메신저 태블릿.
      나는 앞치마를 두르고 30분마다 자리를 옮김: 머신에서 샷 뽑기 → 포스에서 주문 받기 → 개수대에서 설거지 → 매대 닦기. 같은 조 알바는 나와 다른 자리에 섬.
      o.serve 손님을 응대하는 중(포스 앞), o.act 'away' 자리를 비움, 'shop' 구석에서 휴대폰. 손님 줄은 아침·점심·오후 세 시에 길어짐. 18시가 가까우면 마감 조가 들어옴 */
-  const CAFEST = [['brew', 44, -1], ['pos', 112, -1], ['wash', 170, 1], ['brew', 44, -1], ['wipe', 150, 1], ['pos', 112, -1], ['wash', 170, 1], ['wipe', 78, -1]], CAFEDO = { brew: '머신에서 샷 뽑는 중', pos: '포스에서 주문 받는 중', wash: '개수대에서 설거지하는 중', wipe: '매대를 닦는 중', phone: '구석에서 휴대폰 보는 중' };
+  const CAFEST = [['brew', 44, -1], ['pos', 112, -1], ['wash', 170, 1], ['brew', 44, -1], ['wipe', 150, 1], ['pos', 112, -1], ['wash', 170, 1], ['wipe', 78, -1]], CAFEDO = { brew: '머신에서 샷 뽑는 중', pos: '포스에서 주문 받는 중', wash: '싱크대에서 설거지하는 중', wipe: '카운터를 닦는 중', phone: '구석에서 휴대폰 보는 중' };
   const cafeAt = (m, d = 0) => CAFEST[Math.floor(rnd(Math.floor(m / 30) * 3.7 + d * 1.3) * CAFEST.length)][0];
   function cafe(c, m, o = {}) { const P = pen(c), t = o.t || 0, mo = o.mo || 12, wx = o.wx, s = sky(Math.round(m / 6) * 6, mo, wx), n = s.dark, D = (k, q = .34) => mix(k, '#1d1838', n * q), lit = n > .35, d = o.d || 0;
     const slot = Math.floor(m / 30), fr = (m % 30) / 30, st = k => CAFEST[Math.floor(rnd(k * 3.7 + d * 1.3) * CAFEST.length)], spot = (k, off) => { const a = st(k + off), b = st(k - 1 + off), w = ease(fr / .22); return { k: a[0], x: lerp(b[1], a[1], w), dir: w < 1 && a[1] !== b[1] ? (a[1] > b[1] ? 1 : -1) : a[2], mv: w < 1 && a[1] !== b[1] ? 1 : 0 }; };
