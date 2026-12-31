@@ -74,6 +74,9 @@ const PLACE = (() => {
     G.beam = s === 'bath' || s === 'kit' ? 0 : 80; P(-30, 0, 260, 106, D(W[0])); if (s === 'bath' || s === 'kit') P(-30, 0, 260, 86, D(V ? '#4a5068' : s === 'bath' ? '#bcd6de' : '#e2dac6')); else if (han) { for (let x = -30; x < 230; x += 52) P(x, 0, 4, 78, D('#7a4526')); P(-30, 0, 260, 6, D('#7a4526')); } else for (let x = -28; x < 230; x += 12) P(x, 0, 1, 78, D(W[1]));
     if (n > .25) { c.globalAlpha = .12; P(-30, 0, 260, 106, '#ffcf86'); c.globalAlpha = 1; }
     ART.shadeW(P, c, s === 'kit' ? 86 : s === 'bath' ? 82 : 78, n * .3); if (s !== 'bath' && s !== 'kit' && !han) { P(-30, 0, 260, 2.6, D(ART.mix(W[0], '#ffffff', .5))); P(-30, 2.6, 260, .7, D(ART.mix(W[1], '#1d1838', .3))); }
+    if (!ART.ME.lo && !han && h !== 'gosi' && ['room', 'live', 'study', 'dress'].includes(s)) { /* 0.99.88 벽의 작은 것들: 걸레받이 위의 그늘, 전등 스위치, 액자. 가구가 앞에 오면 가려짐 */
+      P(-30, 75.2, 260, .8, D(ART.mix(W[1], '#1d1838', .22))); P(138, 43, 3.4, 4.6, D('#fff6e3')); P(138, 43, 3.4, .8, D('#ffffff')); P(139.2, 44.6, 1, 1.8, D('#b9b0a0'));
+      if ((s === 'room' || s === 'live') && !loft) { P(22, 20, 16, 13, D('#8a6444')); P(22, 20, 16, .8, D('#a87a52')); P(23, 21, 14, 11, D('#fff6e3')); P(24, 22, 12, 6, D('#bfe0ea')); P(24, 28, 12, 3, D('#8fc79a')); P(31, 23, 3, 3, D('#ffd24a')); P(26, 26, 5, 2, D('#6fa07c')); } }
     const lampOn = n > .25; if (!(loft && s === 'room')) P(98, 0, 1, 6, D('#5a4a58')); if (!(loft && s === 'room')) P(91, 6, 15, 4, lampOn ? '#fff3c4' : D('#fff6e3'));
     if (s === 'room') { floor(G, 78, ...(han ? ['#e0c48a', '#cdae72'] : wood)); P(-30, 76, 260, 2, D('#fff6e3')); const live = spots(h).includes('live');
       if (h === 'gosi') { /* 창이 복도로 남 */ P(74, 18, 40, 26, D('#fff6e3')); P(76, 20, 36, 22, D('#e6d08a', .2)); P(92, 24, 10, 18, D('#8d6b4a', .3)); P(76, 38, 36, 4, D('#b9a26a', .3)); hit('복도 쪽 창', '밤에도 복도 불이 들어옵니다. 누가 지나가면 다 보입니다.', 74, 18, 40, 26); }

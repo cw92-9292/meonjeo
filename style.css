@@ -672,3 +672,5 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 /* 빨리 밀 때 끝이 번쩍이지 않게: 끝을 흐리던 가림막을 없앰(아래 화살표가 같은 일을 함) */
 .mdn,.mdn.mup{-webkit-mask-image:none!important;mask-image:none!important}
 #mored{transition:opacity .18s}
+
+/* 0.99.88 */.pch{display:flex;align-items:center;gap:8px}.pch .pi{width:18px;height:16px;flex:none}.prd{cursor:pointer}.prd .prfl{display:block;font-size:12px;line-height:1.4;color:#5c5078;margin:2px 0}.prd .prfl[hidden]{display:none}
