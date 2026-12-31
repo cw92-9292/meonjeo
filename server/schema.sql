@@ -3,7 +3,7 @@
 
 create table if not exists public.saves (
   user_id    uuid        not null default auth.uid() references auth.users (id) on delete cascade,
-  slot       text        not null check (slot in ('main', 'slot1', 'slot2', 'slot3')),
+  slot       text        not null check (slot in ('main', 'slot1', 'slot2', 'slot3', 'slot4', 'slot5', 'slot6')),
   at         bigint      not null,
   dev        text,
   z          text        not null check (char_length(z) <= 300000),
@@ -41,3 +41,8 @@ $$;
 revoke all on function public.delete_me() from public;
 revoke all on function public.delete_me() from anon;
 grant execute on function public.delete_me() to authenticated;
+
+-- 0.99.92 저장 슬롯을 여섯까지: 이미 만든 표에는 위의 create table 이 다시 적용되지 않습니다.
+-- 슬롯 추가를 실제로 열 때 아래 두 줄을 SQL Editor 에서 한 번 실행합니다(그 전에는 필요 없습니다. 여러 번 실행해도 됩니다).
+alter table public.saves drop constraint if exists saves_slot_check;
+alter table public.saves add constraint saves_slot_check check (slot in ('main', 'slot1', 'slot2', 'slot3', 'slot4', 'slot5', 'slot6'));
