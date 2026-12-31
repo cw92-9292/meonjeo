@@ -12,7 +12,7 @@ const VOLD = { '0.9': '0.81', '0.91': '0.82', '0.92': '0.83', '0.93': '0.84', '0
 const fixBuy = () => { sv.C.buy ??= [...Object.keys(sv.own), ...sv.order, ...Object.keys(sv.tool)]; }; fixBuy(); const carried = k => !sv.C.buy.includes(k) && !sv.C.buy.includes(k.replace(/\d$/, '')), tool = k => !!sv.tool[k] && !(sv.noadv && carried(k)), owned = () => Object.keys(sv.on).filter(k => sv.on[k] && sv.own[k]).map(k => k + sv.on[k]).filter(k => !(sv.noadv && carried(k))), won = n => Number(n).toLocaleString('ko'), pon = () => (sv.pon || []).map(k => k && !(sv.noadv && carried(k)) ? k : null);
 const local = () => { cl.lsok = SAVE.write(cl.body, cl.at) ? 1 : 0; if (cl.lsok) cl.lat = Date.now(); else setTimeout(saveFail, 1500); setTimeout(backup, 0); };
 const save = () => { sv.S = S; if (cl.quiet || cl.hold || U.test) return; /* 엔딩을 시험으로 보는 동안에는 아무것도 저장하지 않음 */ const b = JSON.stringify(sv); if (b === cl.body) return; cl.body = b; cl.at = Math.max(Date.now(), cl.at + 1); local(); sched(); };
-const PAT = 6800, VER = '0.99.60';
+const PAT = 6800, VER = '0.99.61';
 let S = sv.S, scr = 'home', cur = null, sound = sv.snd ? 1 : 0, ac = null, last = 0, sec = 0, saveAt = 0, uiAt = 0;
 const U = { fast: 0, pop: 0, sheet: null, pat: null, np: 0, shopT: 0, tab: 'stock', drawn: 0, busy: 0, idle: 0 };
 const blip = (f, d = .06, g = .05, ty = 'square') => { if (!sound) return; ac ??= AUDIO.ctx(); if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), a = ac.createGain(); o.type = ty; o.frequency.value = f; a.gain.setValueAtTime(g, ac.currentTime); a.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(a).connect(AUDIO.out()); o.start(); o.stop(ac.currentTime + d); };
