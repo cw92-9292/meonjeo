@@ -12,7 +12,7 @@ const VOLD = { '0.9': '0.81', '0.91': '0.82', '0.92': '0.83', '0.93': '0.84', '0
 const fixBuy = () => { sv.C.buy ??= [...Object.keys(sv.own), ...sv.order, ...Object.keys(sv.tool)]; }; fixBuy(); const carried = k => !sv.C.buy.includes(k) && !sv.C.buy.includes(k.replace(/\d$/, '')), tool = k => !!sv.tool[k] && !(sv.noadv && carried(k)), owned = () => Object.keys(sv.on).filter(k => sv.on[k] && sv.own[k]).map(k => k + sv.on[k]).filter(k => !(sv.noadv && carried(k))), won = n => Number(n).toLocaleString('ko'), pon = () => (sv.pon || []).map(k => k && !(sv.noadv && carried(k)) ? k : null);
 const local = () => { cl.lsok = SAVE.write(cl.body, cl.at) ? 1 : 0; if (cl.lsok) cl.lat = Date.now(); else setTimeout(saveFail, 1500); setTimeout(backup, 0); };
 const save = () => { sv.S = S; if (cl.quiet || cl.hold || U.test) return; /* 엔딩을 시험으로 보는 동안에는 아무것도 저장하지 않음 */ const b = JSON.stringify(sv); if (b === cl.body) return; cl.body = b; cl.at = Math.max(Date.now(), cl.at + 1); local(); sched(); };
-const PAT = 6800, VER = '0.99.93';
+const PAT = 6800, VER = '0.99.94';
 let S = sv.S, scr = 'home', cur = null, sound = sv.snd ? 1 : 0, ac = null, last = 0, sec = 0, saveAt = 0, uiAt = 0;
 const U = { fast: 0, pop: 0, sheet: null, pat: null, np: 0, shopT: 0, tab: 'stock', drawn: 0, busy: 0, idle: 0 };
 const blip = (f, d = .06, g = .05, ty = 'square') => { if (!sound) return; ac ??= AUDIO.ctx(); if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), a = ac.createGain(); o.type = ty; o.frequency.value = f; a.gain.setValueAtTime(g, ac.currentTime); a.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(a).connect(AUDIO.out()); o.start(); o.stop(ac.currentTime + d); };
@@ -604,7 +604,8 @@ async function unpack(x) { x = x.replace(/\s+/g, ''); { const q = /^KT2\.([0-9a-
 /* 계정 저장: 하던 기록과 슬롯을 보는 사람의 계정에 둠(나만 읽음). 브라우저 저장은 빠른 사본일 뿐이라 비워져도 됨 */
 const say2 = (st, x) => { cl.st = st; if (x) cl.msg = x; const p = $('clst'); if (p) p.textContent = clText(); try { if (scr === 'home') lwarn(); } catch {} };
 const clText = () => ({ wait: '계정에 있는 기록을 확인하는 중입니다.', ok: cl.when ? `계정에 저장했습니다 (${new Date(cl.when).toLocaleTimeString('ko', { hour: 'numeric', minute: '2-digit' })}). 앱을 닫거나 다른 기기에서 열어도 이어서 할 수 있습니다.` : '계정에 저장됩니다. 앱을 닫거나 다른 기기에서 열어도 이어서 할 수 있습니다.', err: '계정에 저장하지 못했습니다. 잠시 후 다시 시도합니다.', full: '기록 용량이 커서 계정에 저장하지 못했습니다. 아래 코드를 복사해 두세요.', off: cl.net ? (cl.who ? '게임 서버에 연결하지 못했습니다. 이 브라우저에는 저장되고 있으며, 다시 열면 서버에 동기화합니다.' : '로그인하면 기록이 게임 서버에 저장됩니다. 브라우저 데이터가 삭제되거나 기기가 바뀌어도 이어서 할 수 있습니다.') : '계정에 저장할 수 없어 이 브라우저에만 저장됩니다. 삭제될 수 있으니 아래 코드를 복사해 두세요.' })[cl.st];
-const sched = ms => { if (cl.col && cl.ready && !cl.t) cl.t = setTimeout(() => { cl.t = 0; push(); }, ms ?? (scr === 'play' ? 10000 : 1000)); };
+/* 0.99.94 하루를 보내는 동안에는 1분에 한 번만 서버에 올림(전에는 10초 남짓마다, 한 번에 수십 KB). 이 기기에는 전처럼 4초마다 저장하고, 화면을 떠나거나 닫을 때는 바로 올림(아래 visibilitychange, pagehide). 하루가 끝나거나 메뉴에서 바뀐 것은 1초 뒤: 기다리던 것이 더 늦으면 앞당김 */
+const sched = ms => { if (!cl.col || !cl.ready) return; const d = ms ?? (scr === 'play' ? 60000 : 1000), due = Date.now() + d; if (cl.t && due >= (cl.due || 0)) return; clearTimeout(cl.t); cl.due = due; cl.t = setTimeout(() => { cl.t = 0; push(); }, d); };
 const fail = e => { if (['invalid_argument', 'not_granted', 'capability_disabled', 'capability_removed', 'revoked'].includes(e?.code)) { cl.col = null; say2('off'); } else { say2('err'); sched(15000); } };
 async function push() { if (!cl.col || !cl.ready || cl.busy || cl.body === cl.sent) return; cl.busy = 1; const b = cl.body, at = cl.at; try { const z = await packS(b); if (z.length > 25e4) { cl.sent = b; say2('full'); } else { await cl.col.doc('main').set({ at, dev: cl.dev, z }); cl.sent = b; cl.when = Date.now(); say2('ok'); } } catch (e) { fail(e); } cl.busy = 0; if (cl.body !== cl.sent) sched(); }
 async function pushSlot(i, s) { if (!cl.col || !cl.ready) return; try { const q = JSON.parse(s), v = q.z ? await unpack(q.z) : q.v, z = await packS(JSON.stringify({ at: q.at, v })); if (z.length > 25e4) return say2('full'); await cl.col.doc('slot' + i).set({ at: q.at, dev: cl.dev, z }); cl.when = Date.now(); say2('ok'); } catch (e) { fail(e); } }
@@ -618,10 +619,12 @@ async function pull(q) { if (U.test) return; const D = Object.fromEntries(q.docs
   if (cl.bad) { cl.col = null; say2('off'); cl.go(); return; }
   if (first && !cl.body && (cl.had || sv.C.d || S)) { sv.S = S; cl.body = JSON.stringify(sv); cl.at ||= Date.now(); local(); if (m && m.at === cl.at) cl.sent = cl.body; }
   cl.ready = 1; if (first) { say2('ok'); cl.up.forEach(x => pushSlot(...x)); if (m) cl.when = m.at; cl.go(); } if (cl.body !== cl.sent) sched(); }
+/* 0.99.94 게임 서버를 처음 읽을 때 어느 줄의 압축 기록이 필요한지: pull() 이 처음에 z 를 여는 조건과 똑같이. 이 기기의 기록이 서버와 같거나 더 새것이면 받지 않음 */
+const needZ = (slot, at) => { if (slot === 'main') return at > cl.at0 || store(ACCT) !== NET.id && at !== cl.at0; let a = 0; try { a = JSON.parse(store(SLOT(+slot.slice(4))) || 'null')?.at || 0; } catch {} return at > a; };
 /* 0.99.29 저장소 지켜보기. Claude 저장소와 게임 서버(net.js)가 함께 씀 */
 const watch = () => { let line = Promise.resolve(); cl.unsub = cl.col.onSnapshot(q => { if (!q.metadata.fromCache && !q.metadata.hasPendingWrites) line = line.then(() => pull(q)).catch(fail); }, e => { cl.ready ? fail(e) : (cl.col = null, say2('off')); cl.go(); }); };
 // Claude 밖에서는 게임 서버에 로그인해 둔 사람만 서버에 저장. 로그인하지 않았으면 이 브라우저에만
-async function netCloud() { cl.net = 1; verCheck(); try { if (await NET.start()) { cl.who = NET.who; ownMail(cl.who); cl.col = NET.collection(); watch(); return; } } catch { cl.neterr = 1; } const m = NET.take(); if (m) keepMsg = '로그인하지 못했습니다. 다시 시도해 주세요.'; say2('off'); cl.go(); if (scr === 'home') keepView(); if (!m) loginGate(); }
+async function netCloud() { cl.net = 1; verCheck(); try { if (await NET.start()) { cl.who = NET.who; ownMail(cl.who); cl.col = NET.collection(cl.dev, needZ); watch(); return; } } catch { cl.neterr = 1; } const m = NET.take(); if (m) keepMsg = '로그인하지 못했습니다. 다시 시도해 주세요.'; say2('off'); cl.go(); if (scr === 'home') keepView(); if (!m) loginGate(); }
 const netPick = o => new Promise(r => { $('news').hidden = true; stepWin('기록이 두 곳에 있습니다', [recCard('서버에 있는 기록', o, 'in'), recCard('이 기기의 기록', { ...sv, S }), el('p', 'sub', '어느 기록으로 이어서 할지 선택해 주세요. 선택하지 않은 기록은 「바꾸기 전 기록으로 되돌리기」로 한 번 복구할 수 있습니다.')], ['서버의 기록으로', () => { hiShut(); r(true); }], ['이 기기의 기록으로', () => { hiShut(); r(false); }]); });
 /* 0.99.32 처음 열면 로그인부터 권함. 「로그인 없이 시작」을 고르면 이 브라우저에서는 다시 묻지 않음 */
 /* 0.99.38 로그인 단추 곁에: 무엇을 받아 어디에 쓰는지 한 줄과 개인정보처리방침, 이용약관 링크 */

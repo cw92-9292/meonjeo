@@ -24,15 +24,25 @@ const NET = (() => {
   })().catch(e => { boot = null; throw e; });
   // ui.js 의 fail() 이 읽는 code: not_granted 면 그만두고, 그 밖에는 잠시 뒤 다시 함
   const err = (e, status) => { const x = new Error(e?.message || 'net'); x.code = status === 401 || status === 403 || e?.code === '42501' ? 'not_granted' : 'net'; return x; };
-  const collection = () => {
-    let cb = null, eb = null, stop = 0, seen = null, timer = 0, busy = 0;
-    const read = async () => { const { data, error, status } = await cli.from('saves').select('slot,at,dev,z'); if (error) throw err(error, status); return data || []; };
-    const tell = async () => { if (stop || !cb || busy) return; busy = 1; try { const rows = await read(), key = rows.map(r => `${r.slot}:${r.at}:${r.dev}`).sort().join(); if (key !== seen) { seen = key; cb({ metadata: { fromCache: false, hasPendingWrites: false }, docs: rows.map(r => ({ id: r.slot, data: () => ({ at: Number(r.at), dev: r.dev, z: r.z }) })) }); } } catch (e) { if (!stop) eb?.(e); } busy = 0; };
+  /* 0.99.94 서버에서 받는 양 줄이기. 전에는 1분마다 네 줄을 압축 기록(z)까지 통째로 받았음(한 번에 수십 KB).
+     이제는 언제 누가 썼는지(slot, at, dev)만 보고, 달라진 줄의 z 만 따로 받음.
+     - 이 기기가 방금 올린 줄(dev 가 own)은 받지 않음
+     - 처음 읽을 때는 need(slot, at, dev) 가 참인 줄만 받음(이 기기의 기록이 서버와 같으면 z 를 받지 않음)
+     - 그 뒤로는 지난번과 달라진 줄 가운데 다른 기기가 쓴 줄만 받음. 받아 둔 z 는 기억해 두었다가, 바뀌지 않은 줄에는 그대로 넘겨줌
+     ui.js 의 pull() 이 받는 모양(docs[].data() = { at, dev, z })은 전과 같음. z 가 없는 줄은 pull() 이 쓰지 않는 줄 */
+  const collection = (own, need) => {
+    let cb = null, eb = null, stop = 0, seen = null, timer = 0, busy = 0, first = 1; const Z = {}, M = {}; /* Z 받아 둔 z, M 지난번에 넘겨준 줄의 at:dev */
+    const read = async slots => { let q = cli.from('saves').select(slots ? 'slot,at,dev,z' : 'slot,at,dev'); if (slots) q = q.in('slot', slots); const { data, error, status } = await q; if (error) throw err(error, status); return data || []; };
+    const kOf = r => `${r.at}:${r.dev}`, keyOf = rows => rows.map(r => `${r.slot}:${kOf(r)}`).sort().join();
+    const tell = async () => { if (stop || !cb || busy) return; busy = 1; try { let rows = await read(); if (keyOf(rows) !== seen) {
+          const want = rows.filter(r => Z[r.slot]?.k !== kOf(r) && (first ? !need || need(r.slot, Number(r.at), r.dev) : M[r.slot] !== kOf(r) && !(own && r.dev === own))).map(r => r.slot); /* 처음이 아니면 지난번과 달라진 줄만, 그중에서도 남이 쓴 줄만 */
+          if (want.length) { const got = await read(want); for (const g of got) Z[g.slot] = { k: kOf(g), z: g.z }; /* 그 사이에 또 바뀌었으면 방금 받은 것이 맞음 */ rows = rows.map(r => { const g = got.find(x => x.slot === r.slot); return g ? { slot: g.slot, at: g.at, dev: g.dev } : r; }); }
+          seen = keyOf(rows); first = 0; for (const k in M) delete M[k]; for (const r of rows) M[r.slot] = kOf(r); cb({ metadata: { fromCache: false, hasPendingWrites: false }, docs: rows.map(r => ({ id: r.slot, data: () => ({ at: Number(r.at), dev: r.dev, z: Z[r.slot]?.k === kOf(r) ? Z[r.slot].z : undefined }) })) }); } } catch (e) { if (!stop) eb?.(e); } busy = 0; };
     const wake = () => { if (document.visibilityState === 'visible') tell(); };
     return {
       doc: slot => ({
         set: async o => { const { error, status } = await cli.from('saves').upsert({ user_id: ses.user.id, slot, at: o.at, dev: o.dev, z: o.z, updated_at: new Date().toISOString() }, { onConflict: 'user_id,slot' }); if (error) throw err(error, status); },
-        delete: async () => { const { error, status } = await cli.from('saves').delete().eq('user_id', ses.user.id).eq('slot', slot); if (error) throw err(error, status); }
+        delete: async () => { const { error, status } = await cli.from('saves').delete().eq('user_id', ses.user.id).eq('slot', slot); if (error) throw err(error, status); delete Z[slot]; }
       }),
       // 처음 한 번 읽고, 화면으로 돌아올 때와 1분마다 다른 기기의 새 기록이 있는지 봄
       onSnapshot: (f, g) => { cb = f; eb = g; tell(); document.addEventListener('visibilitychange', wake); addEventListener('focus', wake); timer = setInterval(wake, 60000); return () => { stop = 1; clearInterval(timer); document.removeEventListener('visibilitychange', wake); removeEventListener('focus', wake); }; }
