@@ -14,7 +14,7 @@ cpSync(join(root, 'vendor'), join(www, 'vendor'), { recursive: true });
 // 앱에 담는 게임 코드는 줄여서 넣음: 주석과 빈칸을 지우고 함수 안의 이름을 짧게 바꿔, 꺼내 읽기 어렵게 함.
 // 파일끼리 주고받는 맨 위의 이름은 그대로 둠(문법도 바꾸지 않음). 웹판과 Claude 시험판에는 손대지 않음.
 let before = 0, after = 0;
-for (const f of readdirSync(www)) { if (!f.endsWith('.js')) continue; const src = readFileSync(join(www, f), 'utf8'); const out = (await transform(src, { minify: true, target: 'esnext', legalComments: 'none', charset: 'utf8' })).code; writeFileSync(join(www, f), out); before += src.length; after += out.length; }
+for (const f of readdirSync(www)) { if (!f.endsWith('.js')) continue; const src = readFileSync(join(www, f), 'utf8'); const out = (await transform(src, { minify: true, target: f === 'oops.js' ? 'es2015' : 'esnext', legalComments: 'none', charset: 'utf8' })).code; writeFileSync(join(www, f), out); before += src.length; after += out.length; } /* oops.js 는 옛 웹뷰에서도 읽혀야 하므로 옛 문법을 그대로 둠 */
 { const src = readFileSync(join(www, 'style.css'), 'utf8'), out = (await transform(src, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' })).code; writeFileSync(join(www, 'style.css'), out); }
 console.log(`코드 줄임: ${(before / 1024).toFixed(0)} KB → ${(after / 1024).toFixed(0)} KB`);
 
