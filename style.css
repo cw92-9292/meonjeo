@@ -163,7 +163,7 @@ summary{cursor:pointer;min-height:28px}#uses dl{margin:10px 0 0;display:grid;gri
 #rkc .aim{margin-top:10px}#rkc .aim i{height:10px}.a-run .ah b{color:var(--c-run)}.a-xp .ah b{color:var(--c-xp)}p.s-run{font-size:13px;line-height:1.5;white-space:normal;margin-top:6px}
 #lvtab .sub{font-size:13px;line-height:1.5;margin-bottom:6px}#lvtab .ld span{text-align:right}#lvtab .ld.lo{color:inherit;opacity:.8}
 .upbox{display:grid;gap:9px;margin-top:16px}.upbox .sub{font-size:13px;line-height:1.5}.updots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.updots i{height:12px;background:#e4cfa6;box-shadow:0 0 0 2px var(--line)}.updots i.on{background:var(--sun)}.gd .upg{color:#256b5f;font-size:12px}
-#rkc .ah{flex-wrap:nowrap}#rkc .ah b,#rkc .ah span{white-space:nowrap}#rkc .aim+p{margin-top:8px}#lvtab .ld b{white-space:nowrap;flex:none}
+#rkc .ah{flex-wrap:wrap}#rkc .ah b{white-space:nowrap;flex:none}#rkc .ah span{white-space:normal;text-align:right;min-width:0;margin-left:auto}/* 0.99.93 직업 편의 긴 직급 글이 이름표와 겹쳤음: 길면 아랫줄로 */#rkc .aim+p{margin-top:8px}#lvtab .ld b{white-space:nowrap;flex:none}
 /* 0.8 */
 #g4{grid-template-columns:auto minmax(0,1fr)}#g4 em{text-align:right;letter-spacing:-.2px}
 .awn{background:#e3f0ff;display:grid;gap:8px}.awn b{color:#2a559f}.awn .row{margin:4px 3px 3px}.awn .btn{min-height:44px;padding:8px}
@@ -593,9 +593,10 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 .rc.ok{background:var(--gold);border-color:var(--paper)}
 /* 0.99.48 엘리베이터 닫힘 연타 */
 .elv small{display:block;margin:8px 0 3px;font-size:13px}
-.elb{height:16px;border:3px solid var(--line);background:#fff}
-.elb i{display:block;height:100%;width:0;background:var(--teal)}
-.elb.elw i{background:var(--sun)}
+/* 0.99.93 엘리베이터 막대의 이름(.elb)이 주말 결과 글 상자의 이름과 같아서, 결과 글이 16px 높이로 잘렸음. 막대는 엘리베이터 상자 안에서만 */
+.elv .elb{height:16px;border:3px solid var(--line);background:#fff}
+.elv .elb i{display:block;height:100%;width:0;background:var(--teal)}
+.elv .elb.elw i{background:var(--sun)}
 #elb{touch-action:manipulation;min-height:64px;font-size:22px}
 /* 0.99.49 근무 중 놀이: 결재 도장, 졸음 참기 */
 #mgo{position:fixed;inset:0;z-index:61;background:rgba(23,16,42,.84);display:grid;place-items:center;padding:16px}
@@ -647,9 +648,10 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 /* 0.99.83 자물쇠 칸과 호감도 막대 */
 .lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;padding:12px 0 6px;border-top:2px dotted #c9b48a}
 .card>.lkg:first-child{border-top:0;padding-top:4px}
-.lk{aspect-ratio:1;display:grid;place-items:center;background:#eadcbc;box-shadow:0 0 0 2px #cdb98f;overflow:hidden}
-.lk .pi{width:18px;height:16px;image-rendering:pixelated}
-.lk canvas:not(.pi){width:100%;height:100%;image-rendering:pixelated;opacity:.75}
+/* 0.99.93 자물쇠 칸의 이름(.lk)이 대화의 「잠긴 답」 안내 줄과 같아서 그 줄이 네모 상자로 커졌음. 자물쇠 칸은 묶음(.lkg) 안에서만 */
+.lkg .lk{aspect-ratio:1;display:grid;place-items:center;background:#eadcbc;box-shadow:0 0 0 2px #cdb98f;overflow:hidden;max-width:none;gap:0}
+.lkg .lk .pi{width:18px;height:16px;image-rendering:pixelated}
+.lkg .lk canvas:not(.pi){width:100%;height:100%;image-rendering:pixelated;opacity:.75}
 .rnx{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .rbar{display:inline-block;width:64px;height:8px;background:#e4cfa6;box-shadow:0 0 0 2px #2b2140}
 .rbar>i{display:block;height:100%;background:#f2663b}
@@ -674,3 +676,5 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 #mored{transition:opacity .18s}
 
 /* 0.99.88 */.pch{display:flex;align-items:center;gap:8px}.pch .pi{width:18px;height:16px;flex:none}.prd{cursor:pointer}.prd .prfl{display:block;font-size:12px;line-height:1.4;color:#5c5078;margin:2px 0}.prd .prfl[hidden]{display:none}
+
+/* 0.99.93 윗줄에 「설명」 단추가 있으면 탭 이름은 숨김(제목과 통장이 잘리지 않게) */#subh:has(#sbq:not([hidden])) #sbt{display:none}
