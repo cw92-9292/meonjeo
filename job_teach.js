@@ -627,7 +627,7 @@ const TALK_TEACH = `
 
 @tadm te88 afteach
 > 체육대회 음료수, 3반은 몇 개 필요해요?
-- 서른 개요. 담임 것 포함해서 | m1 | 두 개는 여유로 넣을게요
+- 스물아홉 개요. 담임 것 포함해서 | m1 | 여유로 두 개 더 넣을게요
 - 학급비로 사나요 | m1 | 학교에서 나와요. 이건요
 - 얼음도 있나요 | m2 e1 | 급식실에 부탁해 둘게요. 좋은 질문이에요
 
@@ -1236,7 +1236,7 @@ const TALK_TEACH = `
 
 @tpal te177 afteach
 > 저 오늘 출석부를 두고 와서 이름을 외워서 불렀어요
-> 스물일곱 명 다 맞혔어요
+> 스물여덟 명 다 맞혔어요
 - 한 명은요 | e3 | 결석이었어요. 그것도 맞혔어요
 - 축하해요 | e3 r1 | 세 달 걸렸네요. 선생님은 일주일이었죠
 - 번호도 외웠어요? | e2 | 번호는 평생 못 외울 것 같아요
@@ -1935,10 +1935,11 @@ const JOBAFTER_TEACH = { teach: { job: 1, view: 'school', up: 4, day: 6, tune: {
   gearName: '선생님 장비', gearTip: '아이가 오면 바로 넣으세요.',
   gear: [{ id: 'stamp', n: '「참 잘했어요」 도장', p: 9000, d: '아침 학교 일 −6분', m: { base: -6 } }, { id: 'tea', n: '목을 지키는 보온병', p: 39000, d: '점심 회복 +5', m: { lunch: 5 } }, { id: 'shoes', n: '발이 편한 실내화', p: 35000, jr: 1, d: '아침 기력 +3', m: { e0: 3 } },
     { id: 'mic', n: '무선 마이크', p: 79000, jr: 1, d: '아침 학교 일 −8분', m: { base: -8 } }, { id: 'pointer', n: '화면 넘기는 리모컨', p: 59000, jr: 2, d: '아침 학교 일 −10분', m: { base: -10 } }, { id: 'insole', n: '기능성 깔창', p: 79000, jr: 3, d: '기력이 12% 덜 닳음', m: { dr: .88 } }],
+  at: ['학교', '교실', '학교'],
   duty: [0, 15, 27, 41],
   popAt: { tp05: [930, 990], tp16: [800, 830], tp30: [590, 650], tp22: [985, 1040], tp14: [1000, 1050], tp34: [960, 1000], tp32: [950, 1000], tp23: [590, 640] },
   m2: '이제 스물여덟 명의 이름이 입에 붙었습니다. 한 달을 일할 때마다 연차가 하루씩 생기며, 출근길이나 근무 중에 연차, 반차, 시차로 나눠 쓸 수 있습니다.',
-  note: '학교에는 회사의 인사평가가 없습니다. 다닌 날수와 반 아이들 신뢰로 직급이 오릅니다.',
+  note: '담임에게는 인사평가가 없습니다. 다닌 날수와 반 아이들 신뢰로 직급이 오릅니다.',
   more: '학교로 출근하기', again: '학교를 그만두고 회사에 입사하기', g: JOBS_TEACH.teach.g, hello: JOBS_TEACH.teach.hello,
   md: '새봄중학교 2학년 3반 담임으로 일합니다. 메시지는 교감 선생님, 학년 부장, 수석 선생님, 4반 선생님, 행정실, 보건 선생님, 학부모, 업무 알림에게서 오고, 학생과 학부모는 교탁 앞으로 찾아옵니다. 18시에 교문을 나섭니다. 지켜볼 것은 반 아이들 신뢰입니다.' } };
 (() => { const c = typeof module !== 'undefined' ? require('./job_cafe.js') : { JOBS, JOBWHO, JOBROOM, JOBAFTER }; Object.assign(c.JOBS, JOBS_TEACH); Object.assign(c.JOBWHO, JOBWHO_TEACH); Object.assign(c.JOBROOM, JOBROOM_TEACH); Object.assign(c.JOBAFTER, JOBAFTER_TEACH); })();
