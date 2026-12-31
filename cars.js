@@ -95,7 +95,8 @@ const CARS3 = (() => {
 
   /* 장면 굽기. L = [{k, x, z, a}] 코가 (x, z)에 오고 a 만큼 튼 차. o = {n 어둠, D 카메라 거리, h 높이, box:[x0, y0, x1, y1]} → {cv, hit:[…], pr} */
   const KEEP = new Map();
-  function bake(L, o) { const key = JSON.stringify([L, o]); if (KEEP.has(key)) return KEEP.get(key); const W = 260 * R, H = 106 * R, cp = Math.cos(o.p), sp = Math.sin(o.p), dist = o.D, eh = Math.tan(o.p) * dist + .7;
+  const PIX16 = (d, W, H, B) => { B = Math.max(1, Math.round(B)); for (let y = 0; y < H; y += B) for (let x = 0; x < W; x += B) { const cx = Math.min(W - 1, x + (B >> 1)), cy = Math.min(H - 1, y + (B >> 1)), s = (cy * W + cx) * 4, a = d[s + 3] > 215 ? 255 : d[s + 3] < 24 ? 0 : Math.round(d[s + 3] / 51) * 51, r = Math.round(d[s] / 17) * 17, g = Math.round(d[s + 1] / 17) * 17, b = Math.round(d[s + 2] / 17) * 17; for (let v = y; v < y + B && v < H; v++) for (let u = x; u < x + B && u < W; u++) { const e = (v * W + u) * 4; d[e] = r; d[e + 1] = g; d[e + 2] = b; d[e + 3] = a; } } }; /* 0.99.76 입체 그림도 도트 하나 크기로 뭉치고 4096색으로 맞춤. 매끈한 3D 가 도트 배경 위에서 혼자 튀지 않게 */
+  function bake(L, o) { o = { ...o, px16: typeof ART !== 'undefined' && !ART.ME.lo ? 1 : 0 }; const key = JSON.stringify([L, o]); if (KEEP.has(key)) return KEEP.get(key); const W = 260 * R, H = 106 * R, cp = Math.cos(o.p), sp = Math.sin(o.p), dist = o.D, eh = Math.tan(o.p) * dist + .7;
     const cam = (X, Y, Z) => { const dy = Y - eh, dz = dist - Z, d = dz * cp - dy * sp, u = dy * cp + dz * sp; return [X / d, -u / d, d]; };
     const wd = (q, x, y, z) => { const s = Math.sin(q.a), c = Math.cos(q.a), f = x - S[q.k].L; return [q.x + s * f + c * z, y, q.z + c * f - s * z]; };
     // 크기 맞추기
@@ -128,7 +129,7 @@ const CARS3 = (() => {
       if (!s.fly) { /* 땅 위의 것만 */
       const mx = s.ws[1] - (s.box ? .15 : .34), my = M.bel(mx) + (s.box ? .12 : .03); for (const z of [-1, 1]) { const a = z * s.W / 2 * .95, b = z * (s.W / 2 + .17); box(mx, mx + .13, my, my + (s.box ? .3 : .13), Math.min(a, b), Math.max(a, b), s.box ? BK : col); }
       if (s.wing) { const y = M.top(.25) + s.wing * .75; box(.04, .36, y, y + .035, -s.W * .43, s.W * .43, k_(q.k) ? BK : col); for (const z of [-.5, .5]) box(.14, .24, y - s.wing * .75, y, z - .03, z + .03, BK); } if (q.k === 'camper') { box(1.2, 2.0, 2.86, 3.0, -.45, .45, [214, 218, 224], .4); box(2.6, 3.3, 2.86, 2.93, -.7, .7, [60, 78, 120], 1); } } }
-    g.putImageData(im, 0, 0); const out = { cv, f, hit: bb.map(([a, b, c, d]) => [a * f + ox, b * f + oy, (c - a) * f, (d - b) * f]), at: (x, y, z, i = 0) => { const p = scr(...wd(L[i], x, y, z)); return [p[0] / R - 30, p[1] / R]; }, pr: (X, Y, Z) => { const p = scr(X, Y, Z); return [p[0] / R - 30, p[1] / R]; } }; if (KEEP.size > 14) KEEP.delete(KEEP.keys().next().value); KEEP.set(key, out); return out; }
+    if (o.px16) PIX16(px, W, H, R); g.putImageData(im, 0, 0); const out = { cv, f, hit: bb.map(([a, b, c, d]) => [a * f + ox, b * f + oy, (c - a) * f, (d - b) * f]), at: (x, y, z, i = 0) => { const p = scr(...wd(L[i], x, y, z)); return [p[0] / R - 30, p[1] / R]; }, pr: (X, Y, Z) => { const p = scr(X, Y, Z); return [p[0] / R - 30, p[1] / R]; } }; if (KEEP.size > 14) KEEP.delete(KEEP.keys().next().value); KEEP.set(key, out); return out; }
   const k_ = k => k === 'super';
   // 한 대: 비스듬히 크게
   const one = (k, n, o = {}) => bake([{ k, x: 0, z: 0, a: o.a ?? S[k].a ?? .98, on: 1 }], { n, on: n > .3 && !o.off, p: S[k].p ?? .13, D: S[k].D ?? 11, ln: o.ln, box: o.box || [22, 14, 180, 101], mx: o.mx });
