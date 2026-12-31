@@ -678,3 +678,9 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 /* 0.99.88 */.pch{display:flex;align-items:center;gap:8px}.pch .pi{width:18px;height:16px;flex:none}.prd{cursor:pointer}.prd .prfl{display:block;font-size:12px;line-height:1.4;color:#5c5078;margin:2px 0}.prd .prfl[hidden]{display:none}
 
 /* 0.99.93 윗줄에 「설명」 단추가 있으면 탭 이름은 숨김(제목과 통장이 잘리지 않게) */#subh:has(#sbq:not([hidden])) #sbt{display:none}
+
+/* 0.99.95 좌우로 밀리지 않게. 위아래로만 넘기는 상자는 overflow-y 만 정해 두어 옆으로도 밀 수 있었음(아이폰에서 손가락이 조금만 비스듬해도 화면이 옆으로 끌려감).
+   화면 전체와 위아래로 넘기는 상자 모두 옆으로는 잘라 내고, 손가락은 위아래로만 넘기게 함. 두 손가락으로 키우는 것은 그대로 */
+html{overflow:hidden;overscroll-behavior:none}
+body{position:relative;width:100%;overflow:hidden;touch-action:pan-y pinch-zoom}
+.scroll,#sheet .bd2,.phone .in2,.nbody,.dbt,#shotw,#sneak>.pad,#crs,#pick.on,#pop .win{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
