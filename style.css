@@ -695,3 +695,10 @@ body{position:relative;width:100%;overflow:hidden;touch-action:pan-y pinch-zoom}
 .stb{display:grid;grid-template-columns:86px minmax(0,1fr) 58px;gap:8px;align-items:center}.stb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stb i{display:block;height:12px;background:rgba(43,33,64,.12);box-shadow:0 0 0 2px var(--line)}.stb u{display:block;height:100%;background:#8fb5dc;text-decoration:none}.stb.hot u{background:#f2b84b}.stb b{text-align:right;white-space:nowrap}
 .yr span.rp{cursor:pointer}.yr span.rp.on{box-shadow:0 0 0 3px #f2663b;position:relative;z-index:1}
 .rpk{display:grid;gap:8px;margin:8px 0 4px}.rpk:empty{display:none}.rpk p{margin:0}
+
+/* 0.99.100 옷장과 사무실 꾸미기: 칸마다 실제 그림, 잠긴 칸의 「입혀 보기」, 움직이는 그림 */
+.lkt{display:block;width:100%;height:auto;image-rendering:pixelated;box-shadow:0 0 0 2px var(--line);background:#1d1838}
+.thm.lkc{position:relative}.thm.lkc.pay{opacity:1}
+.lkl{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;background:#2b2140;color:#fff6e3;font-size:12px;line-height:1.3}.lkl canvas{width:12px;height:auto}
+.lkv{display:block;width:100%;height:auto;image-rendering:pixelated;box-shadow:0 0 0 2px var(--line);background:#1d1838;margin:2px 0 6px}
+#heb .lkv{margin-bottom:10px}

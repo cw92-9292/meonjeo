@@ -11,7 +11,7 @@ const PAY = (() => {
     { id: 'pass', pid: 'pass_lifetime', ic: 'badge', n: '평생 사원증', d: '지난날 다시 출근하기와 내 퇴근 통계가 열립니다. 광고를 보고 써 보던 것은 광고 없이 바로 씁니다.' },
     { id: 'slots', pid: 'slots_plus', ic: 'slotp', n: '저장 슬롯 추가', d: '저장 슬롯이 3개에서 6개로 늘어납니다. 직업마다, 엔딩마다 캐릭터를 따로 키울 수 있습니다.' },
     { id: 'fast', pid: 'speed_max', ic: 'fast', n: '가장 빠르게', d: '하루 빠르기의 마지막 단계(2배)가 열립니다. 0.5~1.5배는 무료이며, 퇴근 시각이나 엔딩에는 영향을 주지 않습니다.' },
-    { id: 'look', pid: 'look_pack', ic: 'wear', n: '옷장과 창밖 풍경', d: '옷 묶음 세 가지와 창밖 풍경 두 가지(바닷가 사무실, 우주 정거장). 외형만 바뀝니다.' },
+    { id: 'look', pid: 'look_pack', ic: 'wear', n: '옷장과 사무실 꾸미기', d: '옷 세 벌(휴양지 셔츠, 우주복, 후드와 헤드폰)과 사무실 두 곳(바닷가 사무실, 우주 정거장). 파도가 밀려오고 지구가 돌며, 밤에는 등대와 도시의 불이 켜집니다. 외형만 바뀝니다.' },
     { id: 'job_cafe', pid: 'job_cafe', job: 'cafe', n: '카페 아르바이트 편' },
     { id: 'job_nurse', pid: 'job_nurse', job: 'nurse', n: '간호사 편' },
     { id: 'job_teach', pid: 'job_teach', job: 'teach', n: '선생님 편' },
