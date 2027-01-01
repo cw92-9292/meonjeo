@@ -29,8 +29,9 @@ if (Capacitor.isNativePlatform()) {
     window.NATIVE.ad = {
       // 받아 둔 광고가 없으면 그 자리에서 받아서 보여 줌(처음에는 몇 초 걸림). 한 번 본 뒤에는 다음 것을 미리 받아 둠
       show: async () => {
-        try { if (!loaded) await prep(); loaded = false; const r = await AdMob.showRewardVideoAd(); return !!r; }
-        catch { return false; }
+        try { if (!loaded) await prep(); } catch { return 'none'; } // 광고를 받아 오지 못함(인터넷이 없거나 지금 줄 광고가 없음)
+        try { loaded = false; const r = await AdMob.showRewardVideoAd(); return !!r; }
+        catch { return false; } // 끝까지 보지 않고 닫음
         finally { setTimeout(() => prep().catch(() => {}), 1500); }
       }
     };

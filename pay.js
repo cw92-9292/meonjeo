@@ -41,11 +41,11 @@ const PAY = (() => {
     const s = nat()?.shop, it = byId(id); if (!s || !it) return 'off'; if (busy) return 'err'; busy = 1;
     try { const r = await s.buy(it.pid); if (r === 'ok') { const o = read(); (o.own ??= {})[id] = 1; write(o); tell(); load(); } return r; } catch { return 'err'; } finally { busy = 0; }
   }
-  /* 보상형 광고 하나를 보여 줌. 끝까지 봐서 보상을 받으면 true */
+  /* 보상형 광고 하나를 보여 줌. 끝까지 봐서 보상을 받으면 true, 중간에 닫으면 false, 광고를 받아 오지 못했으면 'none' */
   async function ad() {
     if (fake) { await new Promise(r => setTimeout(r, 900)); return true; }
     const a = nat()?.ad; if (!a || busy) return false; busy = 1;
-    try { return !!(await a.show()); } catch { return false; } finally { busy = 0; }
+    try { const r = await a.show(); return r === 'none' ? 'none' : !!r; } catch { return 'none'; } finally { busy = 0; }
   }
   setTimeout(() => { if (nat()) load(); }, 1500);
   return { ITEMS, byId, has, job, shopOn, adOn, load, buy, ad, price: id => price[id] || '', bills: () => bills.slice(),
