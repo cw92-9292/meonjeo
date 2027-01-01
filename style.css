@@ -740,3 +740,6 @@ body{position:relative;width:100%;overflow:hidden;touch-action:pan-y pinch-zoom}
 .ivc b.pch{display:flex;align-items:center;gap:8px}
 #hub-desk .hi{width:44px;height:38px}#hub-desk .hi .pi{width:27px;height:24px}
 @media (max-height:720px){.hi,#hub-desk .hi{width:38px;height:30px;margin-bottom:2px}.hi .pi,#hub-desk .hi .pi{width:27px;height:24px}.hg{margin-top:2px;height:4px}.hb{padding-top:5px;padding-bottom:5px;gap:1px}.hb small.hn{line-height:1.1;min-height:1.1em}}
+
+/* 0.99.106 급여명세서: 금액은 줄을 바꾸지 않음(좁은 화면에서 「원」만 아랫줄로 떨어지던 것) */
+.punch.pay dl dd { white-space: nowrap; }
