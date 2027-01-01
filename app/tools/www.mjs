@@ -33,5 +33,13 @@ cpSync(join(root, 'flutter/assets/fonts/Jua-OFL.txt'), join(www, 'fonts/Jua-OFL.
   h = h.replace(/<link rel="preconnect"[^>]*>/g, '').replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<style>@font-face{font-family:"Jua";src:url(fonts/Jua-Regular.ttf) format("truetype");font-display:swap}</style>');
   if (h.length === n || h.includes('fonts.googleapis.com')) throw new Error('index.html 의 글꼴 링크를 바꾸지 못했습니다');
   writeFileSync(p, h); }
+// 0.99.99 광고의 앱 번호를 monet.json 에서 읽어 안드로이드와 아이폰의 설정 파일에 적음(한 곳만 고치면 되게)
+{ const M = JSON.parse(readFileSync(join(app, 'monet.json'), 'utf8')), ok = x => /^ca-app-pub-\d{16}~\d{10}$/.test(x || '');
+  if (!ok(M.admobAppAndroid) || !ok(M.admobAppIos)) throw new Error('monet.json 의 AdMob 앱 번호 모양이 다릅니다 (ca-app-pub-숫자16자리~숫자10자리)');
+  writeFileSync(join(app, 'android/app/src/main/res/values/monet.xml'), `<?xml version='1.0' encoding='utf-8'?>\n<resources>\n    <string name="admob_app_id" translatable="false">${M.admobAppAndroid}</string>\n</resources>\n`);
+  const ip = join(app, 'ios/App/App/Info.plist'); let pl = readFileSync(ip, 'utf8');
+  const re = /(<key>GADApplicationIdentifier<\/key>\s*<string>)[^<]*(<\/string>)/;
+  if (!re.test(pl)) throw new Error('Info.plist 에 GADApplicationIdentifier 가 없습니다');
+  pl = pl.replace(re, `$1${M.admobAppIos}$2`); writeFileSync(ip, pl); }
 const v = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).v;
 console.log(`www 준비: ${readdirSync(www).length}개 파일, 판 ${v}`);

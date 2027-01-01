@@ -1,10 +1,7 @@
 // 앱 안에서만 하는 손질. 게임 파일은 웹판과 같은 것을 쓰고, 앱에서 어색한 것만 여기서 고침.
 // haptics: { light(), medium(), vibrate(ms) } 를 받으면 진동을 그쪽으로 보냄(아이폰에는 navigator.vibrate 가 없음)
 export function tune(haptics) {
-  // 1) 「매점」은 아직 팔지 않는 물건의 생김새만 보여 주는 자리라 앱에서는 감춤. 남은 탭이 칸을 고르게 나눠 가짐
-  const css = document.createElement('style');
-  css.textContent = 'nav [data-go="shop"]{display:none!important}nav{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}';
-  document.head.append(css);
+  // 1) 0.99.99 부터 매점에서 실제로 팔기 때문에 앱에서도 「매점」 탭을 보여 줌(전에는 감췄음)
 
   // 2) 「브라우저」라는 말을 앱에 맞게. 화면에 글이 들어올 때마다 고침
   const fix = s => s.includes('브라우저') && !s.includes('휴대폰 브라우저')

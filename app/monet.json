@@ -1,0 +1,10 @@
+{
+  "_": "광고와 결제의 설정. 비밀이 아닌 공개용 번호만 적습니다. 지금 적힌 AdMob 번호는 구글이 공개한 시험용 번호입니다. 출시 전에 본인 것으로 바꾸고 testAds 를 false 로 바꿉니다.",
+  "ads": true,
+  "testAds": true,
+  "admobAppAndroid": "ca-app-pub-3940256099942544~3347511713",
+  "admobAppIos": "ca-app-pub-3940256099942544~1458002511",
+  "rewardedAndroid": "ca-app-pub-3940256099942544/5224354917",
+  "rewardedIos": "ca-app-pub-3940256099942544/1712485313",
+  "shop": true
+}

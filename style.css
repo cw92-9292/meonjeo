@@ -684,3 +684,14 @@ h1{letter-spacing:0}#home .ttl{position:relative;padding:14px 16px 12px}#home .t
 html{overflow:hidden;overscroll-behavior:none}
 body{position:relative;width:100%;overflow:hidden;touch-action:pan-y pinch-zoom}
 .scroll,#sheet .bd2,.phone .in2,.nbody,.dbt,#shotw,#sneak>.pad,#crs,#pick.on,#pop .win{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+
+/* 0.99.99 매점의 실제 상품, 옷장과 창밖 풍경, 내 퇴근 통계, 지난날 다시 출근하기 */
+.buyr{display:flex;align-items:center;gap:10px}.buyr p{flex:1;min-width:0;margin:0}
+.buyr .buyb,.jrow .buyb{flex:0 0 104px;width:104px;margin:0;padding:10px 0;min-height:44px;white-space:nowrap;font-size:.95em}.buyb.own{opacity:.6}
+.lkg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#lkp{margin-top:14px}#lkp .opth{margin:6px 0 0}
+.stc{display:grid;gap:7px}
+.str{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0;border-bottom:2px solid rgba(43,33,64,.1)}.str span{min-width:0}.str b{flex:none;text-align:right;max-width:62%;overflow-wrap:anywhere}
+.stb{display:grid;grid-template-columns:86px minmax(0,1fr) 58px;gap:8px;align-items:center}.stb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stb i{display:block;height:12px;background:rgba(43,33,64,.12);box-shadow:0 0 0 2px var(--line)}.stb u{display:block;height:100%;background:#8fb5dc;text-decoration:none}.stb.hot u{background:#f2b84b}.stb b{text-align:right;white-space:nowrap}
+.yr span.rp{cursor:pointer}.yr span.rp.on{box-shadow:0 0 0 3px #f2663b;position:relative;z-index:1}
+.rpk{display:grid;gap:8px;margin:8px 0 4px}.rpk:empty{display:none}.rpk p{margin:0}

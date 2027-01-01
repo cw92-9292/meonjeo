@@ -33,6 +33,11 @@
 
         </activity>
 
+        <!-- 0.99.99 광고(AdMob)의 앱 번호. 값은 app/monet.json 에서 오며 tools/www.mjs 가 res/values/monet.xml 에 적음 -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -47,4 +52,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 0.99.99 앱 안에서 상품을 사는 데 필요(Google Play 결제) -->
+    <uses-permission android:name="com.android.vending.BILLING" />
 </manifest>
