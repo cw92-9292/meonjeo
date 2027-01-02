@@ -1,0 +1,73 @@
+Dict {
+    DTCompiler = com.apple.compilers.llvm.clang.1_0
+    SKAdNetworkItems = Array {
+        Dict {
+            SKAdNetworkIdentifier = cstr6suwn9.skadnetwork
+        }
+    }
+    CFBundleInfoDictionaryVersion = 6.0
+    UIRequiredDeviceCapabilities = Array {
+        armv7
+    }
+    DTPlatformVersion = 26.5
+    CFBundleName = App
+    DTSDKName = iphonesimulator26.5
+    UIViewControllerBasedStatusBarAppearance = true
+    GADApplicationIdentifier = ca-app-pub-3940256099942544~1458002511
+    CFBundleIcons = Dict {
+        CFBundlePrimaryIcon = Dict {
+            CFBundleIconFiles = Array {
+                AppIcon60x60
+            }
+            CFBundleIconName = AppIcon
+        }
+    }
+    CFBundleDisplayName = 먼저 가보겠습니다
+    LSRequiresIPhoneOS = true
+    DTSDKBuild = 23F81a
+    CFBundleShortVersionString = 0.99.111
+    CFBundleSupportedPlatforms = Array {
+        iPhoneSimulator
+    }
+    UISupportedInterfaceOrientations = Array {
+        UIInterfaceOrientationPortrait
+    }
+    BuildMachineOSBuild = 25G342
+    DTPlatformBuild = 23F81a
+    CFBundlePackageType = APPL
+    DTXcodeBuild = 17F113
+    CFBundleDevelopmentRegion = ko
+    MinimumOSVersion = 16.0
+    CFBundleVersion = 10011
+    UIDeviceFamily = Array {
+        1
+    }
+    UILaunchStoryboardName = LaunchScreen
+    CFBundleLocalizations = Array {
+        ko
+    }
+    CFBundleIdentifier = com.meonjeogabo.game
+    UIApplicationSceneManifest = Dict {
+        UIApplicationSupportsMultipleScenes = false
+    }
+    DTXcode = 2660
+    CFBundleExecutable = App
+    CFBundleIcons~ipad = Dict {
+        CFBundlePrimaryIcon = Dict {
+            CFBundleIconFiles = Array {
+                AppIcon60x60
+                AppIcon76x76
+            }
+        }
+    }
+    DTPlatformName = iphonesimulator
+    ITSAppUsesNonExemptEncryption = false
+    CFBundleURLTypes = Array {
+        Dict {
+            CFBundleURLName = com.meonjeogabo.game
+            CFBundleURLSchemes = Array {
+                com.meonjeogabo.game
+            }
+        }
+    }
+}

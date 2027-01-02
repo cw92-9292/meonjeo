@@ -1,0 +1,65 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Xcode 26.6
+Build version 17F113
+판 0.99.111 (10011)
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -list -project App.xcodeproj
+
+Resolve Package Graph
+
+Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads.git
+
+Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
+
+Fetching from https://github.com/webview-native-ui/engine.git
+
+Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
+
+Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+
+Creating working copy of package ‘engine’
+
+Checking out 1.3.0 of package ‘engine’
+
+Creating working copy of package ‘swift-package-manager-google-mobile-ads’
+
+Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
+
+
+Resolved source packages:
+  CapgoNativePurchases: /Users/runner/work/meonjeo/meonjeo/app/node_modules/@capgo/native-purchases @ local
+  CapacitorHaptics: /Users/runner/work/meonjeo/meonjeo/app/node_modules/@capacitor/haptics @ local
+  WebViewNativeUIEngine: https://github.com/webview-native-ui/engine.git @ 1.3.0
+  CapApp-SPM: /Users/runner/work/meonjeo/meonjeo/app/ios/App/CapApp-SPM @ local
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads.git @ 13.13.0
+  CapacitorCommunityAdmob: /Users/runner/work/meonjeo/meonjeo/app/node_modules/@capacitor-community/admob @ local
+  CapacitorBrowser: /Users/runner/work/meonjeo/meonjeo/app/node_modules/@capacitor/browser @ local
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git @ 3.1.0
+  CapacitorApp: /Users/runner/work/meonjeo/meonjeo/app/node_modules/@capacitor/app @ local
+  Capacitor: /Users/runner/work/meonjeo/meonjeo/app/ios/App/CapApp-SPM/symlinks/capacitor-ios @ local
+
+Information about project "App":
+    Targets:
+        App
+
+    Build Configurations:
+        Debug
+        Release
+
+    If no build configuration is specified and -scheme is not passed then "Release" is used.
+
+    Schemes:
+        App
+        Capacitor
+        CapacitorApp
+        CapacitorBrowser
+        CapacitorCommunityAdmob
+        CapacitorCordova
+        CapacitorHaptics
+        CapApp-SPM
+        CapgoNativePurchases
+        Cordova
+
+ 26M	/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/App.app
